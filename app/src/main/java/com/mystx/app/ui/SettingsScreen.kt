@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -126,7 +127,7 @@ fun SettingsScreen(
     var prefixError by remember { mutableStateOf<String?>(null) }
     var explainLanguage by remember { mutableStateOf(prefs.getString(PrefKeys.EXPLAIN_LANGUAGE, "Tenglish") ?: "Tenglish") }
     var saveLangJob by remember { mutableStateOf<Job?>(null) }
-    var temperature by remember { mutableStateOf(prefs.getFloat(PrefKeys.TEMPERATURE, 0.5f)) }
+    var temperature by remember { mutableFloatStateOf(prefs.getFloat(PrefKeys.TEMPERATURE, 0.5f)) }
     var failoverEnabled by remember { mutableStateOf(prefs.getBoolean(PrefKeys.FAILOVER_ENABLED, false)) }
     var failoverOrder by remember {
         mutableStateOf(
@@ -142,7 +143,7 @@ fun SettingsScreen(
     val endpointErrorSpaces = stringResource(R.string.settings_endpoint_error_spaces)
     val fetchModelsMsg = stringResource(R.string.settings_fetch_models)
     val fetchingModelsMsg = stringResource(R.string.settings_fetch_models_loading)
-    val modelsLoadedMsg = stringResource(R.string.settings_fetch_models_success)
+    val resources = LocalResources.current
     val modelsEmptyMsg = stringResource(R.string.settings_fetch_models_empty)
     val modelsFailedMsg = stringResource(R.string.settings_fetch_models_failed)
     val signinRequiredMsg = stringResource(R.string.error_provider_auth_required)
@@ -757,7 +758,7 @@ fun SettingsScreen(
                                 } else {
                                     currentModels = models
                                     modelExpanded = false
-                                    fetchMessage = String.format(modelsLoadedMsg, models.size)
+                                    fetchMessage = resources.getQuantityString(R.plurals.settings_fetch_models_success, models.size, models.size)
                                     fetchSuccess = true
 
                                     when (providerType) {

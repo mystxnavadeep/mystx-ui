@@ -36,6 +36,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.IntOffset
@@ -208,10 +209,10 @@ fun QuickExplainScreen(
     var streamingText by remember { mutableStateOf("") }
     var previewBitmap by remember { mutableStateOf<ImageBitmap?>(null) }
     var isLoading by remember { mutableStateOf(true) }
-    var triggerFetch by remember { mutableStateOf(0) }
+    var triggerFetch by remember { mutableIntStateOf(0) }
     var skipCache by remember { mutableStateOf(false) }
-    var offsetX by remember { mutableStateOf(0f) }
-    var offsetY by remember { mutableStateOf(0f) }
+    var offsetX by remember { mutableFloatStateOf(0f) }
+    var offsetY by remember { mutableFloatStateOf(0f) }
 
     val chatHistory = remember { mutableStateListOf<Pair<String, String>>() }
     var followUpInput by remember { mutableStateOf("") }
@@ -220,6 +221,7 @@ fun QuickExplainScreen(
     var followUpJob by remember { mutableStateOf<Job?>(null) }
 
     val context = LocalContext.current
+    val resources = LocalResources.current
     val coroutineScope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
     val density = LocalDensity.current.density
@@ -275,18 +277,18 @@ fun QuickExplainScreen(
                             )
                         }
                     } catch (_: TimeoutCancellationException) {
-                        CommandOutcome.Failure(context.getString(R.string.toast_request_timed_out))
+                        CommandOutcome.Failure(resources.getString(R.string.toast_request_timed_out))
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
                         val safeRaw = ApiClientUtils.redactSecrets(e.message ?: "")
-                        CommandOutcome.Failure(context.getString(ErrorMessages.map(safeRaw)))
+                        CommandOutcome.Failure(resources.getString(ErrorMessages.map(safeRaw)))
                     }
 
                     when (outcome) {
                         is CommandOutcome.Success -> outcome.text
                         is CommandOutcome.Failure -> ApiClientUtils.redactSecrets(outcome.message)
-                        is CommandOutcome.Refusal -> context.getString(R.string.error_safety_blocked)
+                        is CommandOutcome.Refusal -> resources.getString(R.string.error_safety_blocked)
                         is CommandOutcome.Unavailable -> ApiClientUtils.redactSecrets(outcome.message)
                     }
                 } else {
@@ -324,12 +326,12 @@ fun QuickExplainScreen(
                             }
                         }
                     } catch (_: TimeoutCancellationException) {
-                        CommandOutcome.Failure(context.getString(R.string.toast_request_timed_out))
+                        CommandOutcome.Failure(resources.getString(R.string.toast_request_timed_out))
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
                         val safeRaw = ApiClientUtils.redactSecrets(e.message ?: "")
-                        CommandOutcome.Failure(context.getString(ErrorMessages.map(safeRaw)))
+                        CommandOutcome.Failure(resources.getString(ErrorMessages.map(safeRaw)))
                     }
 
                     when (outcome) {
@@ -340,7 +342,7 @@ fun QuickExplainScreen(
                             outcome.text
                         }
                         is CommandOutcome.Failure -> ApiClientUtils.redactSecrets(outcome.message)
-                        is CommandOutcome.Refusal -> context.getString(R.string.error_safety_blocked)
+                        is CommandOutcome.Refusal -> resources.getString(R.string.error_safety_blocked)
                         is CommandOutcome.Unavailable -> ApiClientUtils.redactSecrets(outcome.message)
                     }
                 }
@@ -403,18 +405,18 @@ fun QuickExplainScreen(
                             }
                         }
                     } catch (_: TimeoutCancellationException) {
-                        CommandOutcome.Failure(context.getString(R.string.toast_request_timed_out))
+                        CommandOutcome.Failure(resources.getString(R.string.toast_request_timed_out))
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
                         val safeRaw = ApiClientUtils.redactSecrets(e.message ?: "")
-                        CommandOutcome.Failure(context.getString(ErrorMessages.map(safeRaw)))
+                        CommandOutcome.Failure(resources.getString(ErrorMessages.map(safeRaw)))
                     }
 
                     when (outcome) {
                         is CommandOutcome.Success -> outcome.text
                         is CommandOutcome.Failure -> ApiClientUtils.redactSecrets(outcome.message)
-                        is CommandOutcome.Refusal -> context.getString(R.string.error_safety_blocked)
+                        is CommandOutcome.Refusal -> resources.getString(R.string.error_safety_blocked)
                         is CommandOutcome.Unavailable -> ApiClientUtils.redactSecrets(outcome.message)
                     }
                 }

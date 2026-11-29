@@ -7,7 +7,9 @@ import com.wasimaster.wmkeyboard.core.layout.Key
 import com.wasimaster.wmkeyboard.core.layout.KeyAction
 import com.wasimaster.wmkeyboard.core.layout.LayoutLayer
 import com.wasimaster.wmkeyboard.core.layout.compile
-import com.wasimaster.wmkeyboard.core.script.LanguageRegistry
+import com.wasimaster.wmkeyboard.core.script.FancyStyles
+import com.wasimaster.wmkeyboard.core.script.LanguageDef
+import com.wasimaster.wmkeyboard.core.script.ScriptId
 import com.wasimaster.wmkeyboard.core.settings.KeyboardSettings
 import com.wasimaster.wmkeyboard.ime.EnterAction
 import com.wasimaster.wmkeyboard.ime.KeyFaces
@@ -102,7 +104,9 @@ class KeyVisualTest {
      */
     @Test
     fun `the fancy style restyles the letter labels, and only for fancy`() {
-        val fancy = state().copy(language = LanguageRegistry.byId("fancy"))
+        val fancy = state().copy(
+            language = LanguageDef(FancyStyles.LANG_ID, "Fancy", "Fancy", ScriptId.LATIN, "en-US", emptyList()),
+        )
         assertEquals("the persisted default (bold)", "𝐪", keyLabelled(fancy, "q").label)
         assertEquals(
             "the session override wins over the persisted pick",

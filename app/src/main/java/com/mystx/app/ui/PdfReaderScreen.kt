@@ -26,11 +26,11 @@ import java.util.concurrent.atomic.AtomicReference
 @Composable
 fun PdfReaderScreen(
     pdfUri: Uri,
-    onClose: () -> Unit
+    onClose: () -> Unit,
+    viewModel: PdfViewModel = viewModel(),
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val viewModel: PdfViewModel = viewModel()
 
     var selectedText by remember { mutableStateOf<String?>(null) }
     var isPopupVisible by remember { mutableStateOf(false) }

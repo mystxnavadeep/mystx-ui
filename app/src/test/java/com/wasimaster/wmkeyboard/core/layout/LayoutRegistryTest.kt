@@ -31,13 +31,13 @@ class LayoutRegistryTest {
     }
 
     @Test
-    fun `colemak workman halmak built-in layouts exist`() {
+    fun `colemak workman azerty built-in layouts exist`() {
         assertNotNull(BuiltInLayouts.byId(BuiltInLayouts.COLEMAK_ID))
         assertNotNull(BuiltInLayouts.byId(BuiltInLayouts.WORKMAN_ID))
-        assertNotNull(BuiltInLayouts.byId(BuiltInLayouts.HALMAK_ID))
+        assertNotNull(BuiltInLayouts.byId(BuiltInLayouts.AZERTY_ID))
         assertEquals("Colemak", BuiltInLayouts.COLEMAK.name)
         assertEquals("Workman", BuiltInLayouts.WORKMAN.name)
-        assertEquals("Halmak", BuiltInLayouts.HALMAK.name)
+        assertEquals("AZERTY", BuiltInLayouts.AZERTY.name)
     }
 
     @Test

@@ -5245,7 +5245,8 @@ private fun RowScope.StripOfferChips(
             onStripOfferAction(StripOfferAction.ToggleTraditional)
         }
     }
-    if (MystxStripContent(state.mystx)) {
+    if (state.mystx.hasStripContent) {
+        MystxStripContent(state.mystx)
         return true
     }
     // Autofill chips take the whole strip while they are up: they

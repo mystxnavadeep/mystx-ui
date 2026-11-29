@@ -295,95 +295,91 @@ private fun MystxInlineExplainPanel(
 }
 
 @Composable
-fun RowScope.MystxStripContent(mystx: MystxImeUiState): Boolean {
-    if (mystx.busy) {
-        Row(
-            modifier = Modifier
-                .weight(1f)
-                .padding(horizontal = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
+fun RowScope.MystxStripContent(mystx: MystxImeUiState) {
+    when {
+        mystx.busy -> {
             Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
-                Text(
-                    text = mystx.busyLabel ?: "Mystx thinking...",
-                    fontSize = 13.sp,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            TextButton(onClick = { MystxImeActions.handler.onCancelInFlight() }) {
-                Text(text = "Cancel", fontSize = 12.sp)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
+                    Text(
+                        text = mystx.busyLabel ?: "Mystx thinking...",
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                TextButton(onClick = { MystxImeActions.handler.onCancelInFlight() }) {
+                    Text(text = "Cancel", fontSize = 12.sp)
+                }
             }
         }
-        return true
-    }
-
-    mystx.error?.let { err ->
-        Row(
-            modifier = Modifier
-                .weight(1f)
-                .padding(horizontal = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(
-                text = err,
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.error,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
+        mystx.error != null -> {
+            val err = mystx.error
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = err,
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.error,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                IconButton(
+                    onClick = { MystxImeActions.handler.onClearError() },
+                    modifier = Modifier.size(28.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Close,
+                        contentDescription = "Dismiss",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(16.dp),
+                    )
+                }
+            }
+        }
+        mystx.suggestions.isNotEmpty() -> {
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                for (item in mystx.suggestions) {
+                    MystxMenuPill(
+                        label = item.trigger,
+                        onClick = { MystxImeActions.handler.onSuggestionTap(item.trigger) },
+                    )
+                }
+            }
             IconButton(
                 onClick = { MystxImeActions.handler.onClearError() },
                 modifier = Modifier.size(28.dp),
             ) {
                 Icon(
                     imageVector = Icons.Outlined.Close,
-                    contentDescription = "Dismiss",
+                    contentDescription = "Close",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(16.dp),
                 )
             }
         }
-        return true
     }
-
-    if (mystx.suggestions.isNotEmpty()) {
-        Row(
-            modifier = Modifier
-                .weight(1f)
-                .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            for (item in mystx.suggestions) {
-                MystxMenuPill(
-                    label = item.trigger,
-                    onClick = { MystxImeActions.handler.onSuggestionTap(item.trigger) },
-                )
-            }
-        }
-        IconButton(
-            onClick = { MystxImeActions.handler.onClearError() },
-            modifier = Modifier.size(28.dp),
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.Close,
-                contentDescription = "Close",
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(16.dp),
-            )
-        }
-        return true
-    }
-
-    return false
 }

@@ -22,6 +22,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -67,6 +68,7 @@ fun QuickStartScreen(
 ) {
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
+    val resources = LocalResources.current
     val uriHandler = LocalUriHandler.current
     val scope = rememberCoroutineScope()
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -357,7 +359,7 @@ fun QuickStartScreen(
                                         } catch (_: Exception) {}
                                     } else {
                                         statusIsError = true
-                                        statusMessage = context.getString(R.string.keys_keystore_error)
+                                        statusMessage = resources.getString(R.string.keys_keystore_error)
                                     }
                                 } else {
                                     statusIsError = true

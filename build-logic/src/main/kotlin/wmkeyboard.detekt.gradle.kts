@@ -29,7 +29,7 @@ detekt {
     config.setFrom(rootProject.file("config/detekt/detekt.yml"))
     buildUponDefaultConfig = true
     allRules = false
-    parallel = true
+    parallel = false
     ignoreFailures = false
     basePath = rootProject.projectDir.absolutePath
 }
@@ -76,7 +76,7 @@ components.onVariants { variant ->
 
         config.setFrom(rootProject.file("config/detekt/detekt.yml"))
         buildUponDefaultConfig = true
-        parallel = true
+        parallel = false
         ignoreFailures = false
         basePath = rootProject.projectDir.absolutePath
         jvmTarget = "11"

@@ -8,8 +8,9 @@ import com.wasimaster.wmkeyboard.core.layout.BuiltInLayouts
 import com.wasimaster.wmkeyboard.core.layout.Key
 import com.wasimaster.wmkeyboard.core.layout.KeyAction
 import com.wasimaster.wmkeyboard.core.layout.composerType
-import com.wasimaster.wmkeyboard.core.layout.language
-import com.wasimaster.wmkeyboard.core.layout.script
+import com.wasimaster.wmkeyboard.core.script.LanguageDef
+import com.wasimaster.wmkeyboard.core.script.ScriptId
+import com.wasimaster.wmkeyboard.core.script.ScriptRegistry
 import com.wasimaster.wmkeyboard.core.prediction.SeedBigrams
 import com.wasimaster.wmkeyboard.core.prediction.SpellingMap
 import com.wasimaster.wmkeyboard.core.prediction.SuggestionEngine
@@ -64,15 +65,17 @@ class AvroCaretWordTest {
         field.isAccessible = true
         field.set(service, engine())
         val avro = BuiltInLayouts.AVRO
+        val bengali = LanguageDef("bn", "বাংলা", "Bengali", ScriptId.BENGALI, "bn-BD", emptyList())
+        val bengaliScript = ScriptRegistry[ScriptId.BENGALI]
         seedState(
             service,
             glideReadyState(
                 settings = KeyboardSettings(learnFromTyping = false, haptics = HapticSettings(enabled = false)),
                 fieldNoSuggestions = false,
             ).copy(
-                language = avro.language(),
-                script = avro.script(),
-                composer = composerFor(avro.script(), avro.composerType()),
+                language = bengali,
+                script = bengaliScript,
+                composer = composerFor(bengaliScript, avro.composerType()),
                 layoutId = avro.id,
             ),
         )

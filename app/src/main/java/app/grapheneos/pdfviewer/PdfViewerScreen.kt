@@ -21,6 +21,7 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.annotation.RequiresApi
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -308,6 +309,7 @@ fun PdfViewerScreen(
         }
     }
 
+    val outlineStatus by viewModel.outline.collectAsStateWithLifecycle()
     val currentOnSelectionChanged by rememberUpdatedState(onSelectionChanged)
     val channel = remember(viewModel) {
         PdfJsChannel(viewModel) { text -> currentOnSelectionChanged(text) }
@@ -648,8 +650,9 @@ fun PdfViewerScreen(
             modifier = Modifier.fillMaxSize()
         ) {
             OutlineScreen(
-                pdfViewModel = viewModel,
+                outlineStatus = outlineStatus,
                 docTitle = documentName,
+                onRequestOutline = viewModel::requestOutlineIfNotAvailable,
                 onPageSelected = { selectedPage ->
                     showOutline = false
                     if (viewModel.shouldAbortOutline()) {
@@ -806,6 +809,7 @@ private fun createWebViewClient(context: Context, viewModel: PdfViewModel): WebV
             """.trimIndent(), null)
         }
 
+        @RequiresApi(Build.VERSION_CODES.O)
         override fun onRenderProcessGone(
             view: WebView,
             detail: RenderProcessGoneDetail

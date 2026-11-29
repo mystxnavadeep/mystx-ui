@@ -15,18 +15,18 @@ import org.junit.Test
  */
 class AuthoredHoldsTest {
 
-    private val german = BuiltInLayouts.GERMAN
+    private val azerty = BuiltInLayouts.AZERTY
 
     @Test
     fun `a shipped layout as it ships has no authored holds`() {
-        assertTrue(authoredHolds(german, german.compile(LayoutLayer.LETTERS)).isEmpty())
+        assertTrue(authoredHolds(azerty, azerty.compile(LayoutLayer.LETTERS)).isEmpty())
     }
 
     @Test
     fun `an edit of a shipped layout marks only the key it changed`() {
-        val letters = german.layer(LayoutLayer.LETTERS)!!
-        val edited = german.copy(
-            layers = german.layers + (
+        val letters = azerty.layer(LayoutLayer.LETTERS)!!
+        val edited = azerty.copy(
+            layers = azerty.layers + (
                 LayoutLayer.LETTERS.key to letters.copy(
                     rows = letters.rows.map { row ->
                         row.map { if (it.label == "u") it.copy(longPress = listOf("7", "ü")) else it }
@@ -40,7 +40,7 @@ class AuthoredHoldsTest {
 
     @Test
     fun `every key of a layout of the user's own is authored`() {
-        val own = german.copy(id = "custom_mine")
+        val own = azerty.copy(id = "custom_mine")
         val letters = own.compile(LayoutLayer.LETTERS)
         val textKeys = letters.rows.flatten().filter { it.action == KeyAction.Text }.toSet()
         assertEquals(textKeys, authoredHolds(own, letters))

@@ -9,6 +9,8 @@ import com.wasimaster.wmkeyboard.core.layout.BuiltInLayouts
 import com.wasimaster.wmkeyboard.core.layout.LayoutSpec
 import com.wasimaster.wmkeyboard.core.layout.composerType
 import com.wasimaster.wmkeyboard.core.layout.script
+import com.wasimaster.wmkeyboard.core.script.ScriptId
+import com.wasimaster.wmkeyboard.core.script.ScriptRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -69,7 +71,7 @@ class ComposingResumeTest {
     fun `avro does not resume`() {
         // Its buffer is the roman source of the Bengali in the field, and the
         // Bengali cannot be reversed back into it.
-        val avro = composerOf(BuiltInLayouts.AVRO)
+        val avro = composerFor(ScriptRegistry[ScriptId.BENGALI], BuiltInLayouts.AVRO.composerType())
         assertTrue(avro.isTransliterating)
         assertFalse(composingResumable(avro, hasWordSources = true))
     }
@@ -99,7 +101,7 @@ class ComposingResumeTest {
         // buffer, which is the whole test. They still commit ordinary keystrokes
         // straight through — the resumed word is the only thing they compose.
         for (spec in listOf(BuiltInLayouts.PROBHAT, BuiltInLayouts.JATIYA, BuiltInLayouts.BSTI)) {
-            val composer = composerOf(spec)
+            val composer = composerFor(ScriptRegistry[ScriptId.BENGALI], spec.composerType())
             assertTrue(spec.id, composer.isClusterShaping)
             assertTrue(spec.id, composingResumable(composer, hasWordSources = true))
         }
@@ -294,7 +296,8 @@ class ComposingResumeTest {
     @Test
     fun `only the roman-spelled composers take a carried word`() {
         for (spec in listOf(BuiltInLayouts.AVRO, BuiltInLayouts.PROBHAT, BuiltInLayouts.QWERTY)) {
-            val roman = composerOf(spec).isRomanBuffer
+            val script = if (spec.langId == "bn") ScriptRegistry[ScriptId.BENGALI] else spec.script()
+            val roman = composerFor(script, spec.composerType()).isRomanBuffer
             assertEquals(spec.id, spec.id == BuiltInLayouts.AVRO.id, roman)
         }
         // A reading that stands for a choice of outputs is not a spelling
@@ -312,7 +315,7 @@ class ComposingResumeTest {
         // and its hasant dangling — where the field's own backspace would have
         // taken ন্ত off as one unit. The buffer is the field's text, so it has
         // to answer the same way; the branch asks the composer for this length.
-        val probhat = composerOf(BuiltInLayouts.PROBHAT)
+        val probhat = composerFor(ScriptRegistry[ScriptId.BENGALI], BuiltInLayouts.PROBHAT.composerType())
         assertEquals(3, probhat.deleteLength("কিন্ত"))
         // A consonant and the kar hanging off it are one visual unit too.
         assertEquals(2, probhat.deleteLength("বাংলা"))

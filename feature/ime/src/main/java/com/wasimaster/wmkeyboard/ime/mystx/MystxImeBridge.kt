@@ -45,7 +45,10 @@ data class MystxImeUiState(
     val busyLabel: String? = null,
     val error: String? = null,
     val explain: MystxInlineExplainState? = null,
-)
+) {
+    val hasStripContent: Boolean
+        get() = busy || error != null || suggestions.isNotEmpty()
+}
 
 /**
  * Pure Kotlin parser for trailing Mystx triggers in text before the caret.

@@ -5,7 +5,10 @@
     <string name="service_status_inactive">Inactive</string>
     <string name="service_enable">Enable</string>
     <string name="dashboard_api_keys_title">API Keys</string>
-    <string name="dashboard_keys_configured">%1$d keys configured</string>
+    <plurals name="dashboard_keys_configured">
+        <item quantity="one">%1$d key configured</item>
+        <item quantity="other">%1$d keys configured</item>
+    </plurals>
     <string name="dashboard_add_key_hint">Add an API key to get started.</string>
     <string name="dashboard_monthly_requests">This Month</string>
     <string name="dashboard_favorite_command">Top Command</string>
@@ -125,7 +128,10 @@
     <string name="update_available_text">Tap to view the latest release</string>
     <string name="settings_fetch_models">Fetch models</string>
     <string name="settings_fetch_models_loading">Fetching…</string>
-    <string name="settings_fetch_models_success">%1$d models loaded</string>
+    <plurals name="settings_fetch_models_success">
+        <item quantity="one">%1$d model loaded</item>
+        <item quantity="other">%1$d models loaded</item>
+    </plurals>
     <string name="settings_fetch_models_empty">No models found. You can still enter a model manually.</string>
     <string name="settings_fetch_models_failed">Could not fetch models. Check your endpoint and API key.</string>
     <string name="settings_fetch_models_no_key">Add an API key in the Keys tab to discover models.</string>

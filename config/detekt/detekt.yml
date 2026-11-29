@@ -396,8 +396,10 @@ potential-bugs:
   ExitOutsideMain: { active: true }
   ExplicitGarbageCollectionCall: { active: true }
   HasPlatformType: { active: true }
+  # Detekt 1.23.8's K1 descriptor visitor crashes with NullPointerException in
+  # DescriptorUtilKt.findPackage on Kotlin 2.4 Compose files (e.g. PrivacyVoiceClipboardScreens.kt).
   IgnoredReturnValue:
-    active: true
+    active: false
     restrictToConfig: true
     returnValueAnnotations:
       - '*.CheckResult'

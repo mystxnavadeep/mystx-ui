@@ -26,6 +26,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.IntOffset
@@ -86,16 +87,17 @@ fun DraggableExplainPopup(
     val screenHeightPx = config.screenHeightDp * density
 
     val boundedText = remember(selectedText) { selectedText.take(MAX_EXPLAIN_TEXT_CHARS) }
+    val resources = LocalResources.current
 
-    var width by remember { mutableStateOf(320f.coerceIn(MIN_POPUP_WIDTH_DP, maxWidthDp)) }
-    var height by remember { mutableStateOf(400f.coerceIn(MIN_POPUP_HEIGHT_DP, maxHeightDp)) }
-    var offsetX by remember { mutableStateOf(50f.coerceIn(0f, (screenWidthPx - width * density).coerceAtLeast(0f))) }
-    var offsetY by remember { mutableStateOf(200f.coerceIn(0f, (screenHeightPx - height * density).coerceAtLeast(0f))) }
+    var width by remember { mutableFloatStateOf(320f.coerceIn(MIN_POPUP_WIDTH_DP, maxWidthDp)) }
+    var height by remember { mutableFloatStateOf(400f.coerceIn(MIN_POPUP_HEIGHT_DP, maxHeightDp)) }
+    var offsetX by remember { mutableFloatStateOf(50f.coerceIn(0f, (screenWidthPx - width * density).coerceAtLeast(0f))) }
+    var offsetY by remember { mutableFloatStateOf(200f.coerceIn(0f, (screenHeightPx - height * density).coerceAtLeast(0f))) }
 
     var result by remember { mutableStateOf<String?>(null) }
     var streamingText by remember { mutableStateOf("") }
     var isLoading by remember { mutableStateOf(true) }
-    var triggerFetch by remember { mutableStateOf(0) }
+    var triggerFetch by remember { mutableIntStateOf(0) }
     var skipCache by remember { mutableStateOf(false) }
 
     val chatHistory = remember { mutableStateListOf<Pair<String, String>>() }
@@ -161,12 +163,12 @@ fun DraggableExplainPopup(
                         }
                     }
                 } catch (_: TimeoutCancellationException) {
-                    CommandOutcome.Failure(context.getString(R.string.toast_request_timed_out))
+                    CommandOutcome.Failure(resources.getString(R.string.toast_request_timed_out))
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
                     val safeRaw = ApiClientUtils.redactSecrets(e.message ?: "")
-                    CommandOutcome.Failure(context.getString(ErrorMessages.map(safeRaw)))
+                    CommandOutcome.Failure(resources.getString(ErrorMessages.map(safeRaw)))
                 }
 
                 when (outcome) {
@@ -177,7 +179,7 @@ fun DraggableExplainPopup(
                         outcome.text
                     }
                     is CommandOutcome.Failure -> ApiClientUtils.redactSecrets(outcome.message)
-                    is CommandOutcome.Refusal -> context.getString(R.string.error_safety_blocked)
+                    is CommandOutcome.Refusal -> resources.getString(R.string.error_safety_blocked)
                     is CommandOutcome.Unavailable -> ApiClientUtils.redactSecrets(outcome.message)
                 }
             }
@@ -234,18 +236,18 @@ fun DraggableExplainPopup(
                             }
                         }
                     } catch (_: TimeoutCancellationException) {
-                        CommandOutcome.Failure(context.getString(R.string.toast_request_timed_out))
+                        CommandOutcome.Failure(resources.getString(R.string.toast_request_timed_out))
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
                         val safeRaw = ApiClientUtils.redactSecrets(e.message ?: "")
-                        CommandOutcome.Failure(context.getString(ErrorMessages.map(safeRaw)))
+                        CommandOutcome.Failure(resources.getString(ErrorMessages.map(safeRaw)))
                     }
 
                     when (outcome) {
                         is CommandOutcome.Success -> outcome.text
                         is CommandOutcome.Failure -> ApiClientUtils.redactSecrets(outcome.message)
-                        is CommandOutcome.Refusal -> context.getString(R.string.error_safety_blocked)
+                        is CommandOutcome.Refusal -> resources.getString(R.string.error_safety_blocked)
                         is CommandOutcome.Unavailable -> ApiClientUtils.redactSecrets(outcome.message)
                     }
                 }

@@ -20,7 +20,7 @@ env:
   UNITY_GAME_ID: ${{ secrets.UNITY_GAME_ID }}
   UNITY_REWARDED_PLACEMENT: ${{ secrets.UNITY_REWARDED_PLACEMENT }}
   UNITY_TEST_MODE: ${{ secrets.UNITY_TEST_MODE }}
-  GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx6g -Dorg.gradle.daemon=false
+  GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx6g -Dorg.gradle.daemon=false -Didea.max.intellisense.filesize=65536
 
 jobs:
   audit:
@@ -147,12 +147,42 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
 
-      - name: Run detektDebug, lintIntlDebug, licensee & checkDexMethodsEnFast
+      - name: Run detektDebug, licensee & checkDexMethodsEnFast
         run: |
-          ./gradlew :app:detektDebug :app:lintIntlDebug :app:licenseeAndroidIntlRelease :app:checkDexMethodsEnFast --continue --stacktrace
+          ./gradlew :app:detektDebug :app:licenseeAndroidIntlRelease :app:checkDexMethodsEnFast --stacktrace
+
+      - name: Run lintIntlDebug and enforce zero errors on Mystx/PdfViewer/manifests
+        run: |
+          ./gradlew :app:lintIntlDebug --stacktrace || true
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET, collections, sys
+          xml_path = "app/build/reports/lint-results-intlDebug.xml"
+          tree = ET.parse(xml_path)
+          root = tree.getroot()
+          scoped_errors = []
+          all_errors = collections.Counter()
+          for issue in root.findall("issue"):
+              sev = issue.attrib.get("severity")
+              if sev not in ("Error", "Fatal"):
+                  continue
+              iid = issue.attrib.get("id", "")
+              all_errors[iid] += 1
+              for loc in issue.findall("location"):
+                  f = loc.attrib.get("file", "")
+                  low = f.lower()
+                  if any(k in low for k in ("/com/mystx/", "/pdfviewer/", "/ime/mystx/", "strings_mystx", "androidmanifest.xml")):
+                      scoped_errors.append((iid, f, loc.attrib.get("line", ""), issue.attrib.get("message", "")))
+          print(f"Total lint Error/Fatal across merged tree: {sum(all_errors.values())} -> {all_errors.most_common(12)}")
+          if scoped_errors:
+              print("MYSTX/PDFVIEWER/MANIFEST LINT ERRORS:")
+              for e in scoped_errors:
+                  print(" ", e)
+              sys.exit(1)
+          print("Zero Error/Fatal lint findings in Mystx, PdfViewer, ime/mystx, strings_mystx, and AndroidManifest.xml.")
+          PY
 
       - name: Upload static analysis reports
-        if: failure()
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: static-reports

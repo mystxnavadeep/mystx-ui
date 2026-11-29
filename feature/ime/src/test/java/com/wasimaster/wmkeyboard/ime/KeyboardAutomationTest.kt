@@ -25,12 +25,12 @@ import org.junit.Test
 class KeyboardAutomationTest {
 
     private val qwerty = BuiltInLayouts.QWERTY_ID
-    private val avro = BuiltInLayouts.AVRO_ID
-    private val probhat = BuiltInLayouts.PROBHAT_ID
-    private val french = BuiltInLayouts.FRENCH_ID
+    private val hindi = BuiltInLayouts.HINDI_ID
+    private val hindiPhonetic = BuiltInLayouts.HINDI_PHONETIC_ID
+    private val telugu = BuiltInLayouts.TELUGU_PHONETIC_ID
     private val dvorak = BuiltInLayouts.DVORAK_ID
 
-    private val enabled = listOf(qwerty, avro, probhat, french)
+    private val enabled = listOf(qwerty, hindi, hindiPhonetic, telugu)
 
     private fun resolve(
         action: String,
@@ -43,22 +43,22 @@ class KeyboardAutomationTest {
 
     @Test
     fun `set layout by id switches`() {
-        assertEquals(Outcome.Switch(french), resolve(KeyboardAutomation.ACTION_SET_LAYOUT, layout = french))
+        assertEquals(Outcome.Switch(telugu), resolve(KeyboardAutomation.ACTION_SET_LAYOUT, layout = telugu))
     }
 
     @Test
     fun `set layout by id ignores case`() {
         assertEquals(
-            Outcome.Switch(avro),
-            resolve(KeyboardAutomation.ACTION_SET_LAYOUT, layout = avro.uppercase()),
+            Outcome.Switch(hindi),
+            resolve(KeyboardAutomation.ACTION_SET_LAYOUT, layout = hindi.uppercase()),
         )
     }
 
     @Test
     fun `set layout by name`() {
-        val name = BuiltInLayouts.byId(probhat)!!.name
+        val name = BuiltInLayouts.byId(hindiPhonetic)!!.name
         assertEquals(
-            Outcome.Switch(probhat),
+            Outcome.Switch(hindiPhonetic),
             resolve(KeyboardAutomation.ACTION_SET_LAYOUT, layout = name.lowercase()),
         )
     }
@@ -81,31 +81,31 @@ class KeyboardAutomationTest {
 
     @Test
     fun `set language picks the first layout of it in switch order`() {
-        assertEquals(Outcome.Switch(avro), resolve(KeyboardAutomation.ACTION_SET_LANGUAGE, language = "bn"))
+        assertEquals(Outcome.Switch(hindi), resolve(KeyboardAutomation.ACTION_SET_LANGUAGE, language = "hi"))
     }
 
     @Test
     fun `set language prefers the layout of it used last`() {
         assertEquals(
-            Outcome.Switch(probhat),
-            resolve(KeyboardAutomation.ACTION_SET_LANGUAGE, language = "bn", recent = listOf(french, probhat, avro)),
+            Outcome.Switch(hindiPhonetic),
+            resolve(KeyboardAutomation.ACTION_SET_LANGUAGE, language = "hi", recent = listOf(telugu, hindiPhonetic, hindi)),
         )
     }
 
     @Test
     fun `set language already on screen stays on the layout in use`() {
         assertEquals(
-            Outcome.Unchanged(probhat),
-            resolve(KeyboardAutomation.ACTION_SET_LANGUAGE, language = "bn", current = probhat, recent = listOf(avro)),
+            Outcome.Unchanged(hindiPhonetic),
+            resolve(KeyboardAutomation.ACTION_SET_LANGUAGE, language = "hi", current = hindiPhonetic, recent = listOf(hindi)),
         )
     }
 
     @Test
     fun `set language accepts a locale tag, a region variant and an English name`() {
-        assertEquals(Outcome.Switch(french), resolve(KeyboardAutomation.ACTION_SET_LANGUAGE, language = "fr"))
-        assertEquals(Outcome.Switch(french), resolve(KeyboardAutomation.ACTION_SET_LANGUAGE, language = "fr-CA"))
-        assertEquals(Outcome.Switch(french), resolve(KeyboardAutomation.ACTION_SET_LANGUAGE, language = "French"))
-        assertEquals(Outcome.Switch(avro), resolve(KeyboardAutomation.ACTION_SET_LANGUAGE, language = "bn_BD"))
+        assertEquals(Outcome.Switch(telugu), resolve(KeyboardAutomation.ACTION_SET_LANGUAGE, language = "te"))
+        assertEquals(Outcome.Switch(telugu), resolve(KeyboardAutomation.ACTION_SET_LANGUAGE, language = "te-IN"))
+        assertEquals(Outcome.Switch(telugu), resolve(KeyboardAutomation.ACTION_SET_LANGUAGE, language = "Telugu"))
+        assertEquals(Outcome.Switch(hindi), resolve(KeyboardAutomation.ACTION_SET_LANGUAGE, language = "hi_IN"))
     }
 
     @Test
@@ -115,15 +115,15 @@ class KeyboardAutomationTest {
 
     @Test
     fun `next and previous wrap around the switch order`() {
-        assertEquals(Outcome.Switch(avro), resolve(KeyboardAutomation.ACTION_NEXT_LAYOUT))
-        assertEquals(Outcome.Switch(french), resolve(KeyboardAutomation.ACTION_PREVIOUS_LAYOUT))
-        assertEquals(Outcome.Switch(qwerty), resolve(KeyboardAutomation.ACTION_NEXT_LAYOUT, current = french))
+        assertEquals(Outcome.Switch(hindi), resolve(KeyboardAutomation.ACTION_NEXT_LAYOUT))
+        assertEquals(Outcome.Switch(telugu), resolve(KeyboardAutomation.ACTION_PREVIOUS_LAYOUT))
+        assertEquals(Outcome.Switch(qwerty), resolve(KeyboardAutomation.ACTION_NEXT_LAYOUT, current = telugu))
     }
 
     @Test
     fun `next from a layout outside the ring enters it at the matching end`() {
         assertEquals(Outcome.Switch(qwerty), resolve(KeyboardAutomation.ACTION_NEXT_LAYOUT, current = dvorak))
-        assertEquals(Outcome.Switch(french), resolve(KeyboardAutomation.ACTION_PREVIOUS_LAYOUT, current = dvorak))
+        assertEquals(Outcome.Switch(telugu), resolve(KeyboardAutomation.ACTION_PREVIOUS_LAYOUT, current = dvorak))
     }
 
     @Test
@@ -136,9 +136,9 @@ class KeyboardAutomationTest {
 
     @Test
     fun `list marks the layout on screen`() {
-        val lines = KeyboardAutomation.describe(enabled, avro, emptyList()).lines()
+        val lines = KeyboardAutomation.describe(enabled, hindi, emptyList()).lines()
         assertEquals(enabled.size, lines.size)
-        assertTrue(lines[1].startsWith("* $avro\tbn\t"))
+        assertTrue(lines[1].startsWith("* $hindi\thi\t"))
         assertTrue(lines[0].startsWith("  $qwerty\ten\t"))
     }
 

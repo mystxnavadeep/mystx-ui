@@ -27,6 +27,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -230,7 +231,7 @@ fun DashboardScreen(
                             )
                             Text(
                                 text = if (keyCount > 0) {
-                                    stringResource(R.string.dashboard_keys_configured, keyCount)
+                                    pluralStringResource(R.plurals.dashboard_keys_configured, keyCount, keyCount)
                                 } else {
                                     stringResource(R.string.dashboard_add_key_hint)
                                 },

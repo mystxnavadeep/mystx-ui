@@ -36,9 +36,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
@@ -53,15 +50,14 @@ data class OutlineLevel(val nodeId: Int)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OutlineScreen(
-    pdfViewModel: PdfViewModel,
+    outlineStatus: PdfViewModel.OutlineStatus,
     docTitle: String,
+    onRequestOutline: () -> Unit,
     onPageSelected: (Int) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val outlineStatus by pdfViewModel.outline.collectAsStateWithLifecycle()
-
     LaunchedEffect(Unit) {
-        pdfViewModel.requestOutlineIfNotAvailable()
+        onRequestOutline()
     }
 
     val navController = rememberNavController()

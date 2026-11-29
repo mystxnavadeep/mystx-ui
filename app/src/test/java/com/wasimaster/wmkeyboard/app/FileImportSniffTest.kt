@@ -96,14 +96,14 @@ class FileImportSniffTest {
 
     @Test
     fun `a FUTO layout is a layout rather than text for the editor`() {
-        val yaml = "name: QWERTY\nlanguages: [fr]\nrows:\n  - letters: q w e\n  - letters: a s d"
+        val yaml = "name: QWERTY\nlanguages: [hi]\nrows:\n  - letters: q w e\n  - letters: a s d"
         val opened = WMFileTypes.textKindFor(yaml, "qwerty.yaml")
         assertTrue("a FUTO layout was not recognised", opened is WMFileTypes.Opened.FutoLayout)
         val converted = (opened as WMFileTypes.Opened.FutoLayout).converted
         assertEquals("QWERTY", converted.layout.name)
         // The language the dialog's picker starts from. A blank one would be
         // migrated to English on the next read.
-        assertEquals("fr", converted.guessedLangId)
+        assertEquals("hi", converted.guessedLangId)
     }
 
     @Test
@@ -225,7 +225,7 @@ class FileImportSniffTest {
         // It has <key> elements too, which the Unexpected Keyboard sniff looks for.
         val xml = """<?xml version="1.0" encoding="UTF-8"?>
             |<!DOCTYPE keyboard3 SYSTEM "../dtd/ldmlKeyboard3.dtd">
-            |<keyboard3 xmlns="https://schemas.unicode.org/cldr/45/keyboard3" locale="de" conformsTo="45">
+            |<keyboard3 xmlns="https://schemas.unicode.org/cldr/45/keyboard3" locale="hi" conformsTo="45">
             |  <info name="Mein QWERTZ" />
             |  <keys><key id="ss" output="ß" /></keys>
             |  <layers formId="touch">
@@ -241,7 +241,7 @@ class FileImportSniffTest {
         assertTrue("a keyboard3 file was not recognised", opened is WMFileTypes.Opened.Keyboard3LayoutFile)
         val layout = (opened as WMFileTypes.Opened.Keyboard3LayoutFile).layouts.single()
         assertEquals("Mein QWERTZ", layout.layout.name)
-        assertEquals("de", layout.guessedLangId)
+        assertEquals("hi", layout.guessedLangId)
     }
 
     // ---- Clink ----

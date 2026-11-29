@@ -63,17 +63,17 @@ class LayoutSelectionTest {
     @Test
     fun `an install that never picked a layout opens the first enabled one`() {
         val s = select(
-            enabledIds = "${BuiltInLayouts.FRENCH_ID},${BuiltInLayouts.QWERTY_ID}",
+            enabledIds = "${BuiltInLayouts.HINDI_ID},${BuiltInLayouts.QWERTY_ID}",
         )
-        assertEquals(BuiltInLayouts.FRENCH_ID, s.active.id)
-        assertEquals("fr", s.active.language().id)
+        assertEquals(BuiltInLayouts.HINDI_ID, s.active.id)
+        assertEquals("hi", s.active.language().id)
     }
 
     /** The harder half of #249: English removed, so the default is not even a stop. */
     @Test
     fun `a cycle without the built-in default never lands on it`() {
-        val s = select(enabledIds = BuiltInLayouts.FRENCH_ID)
-        assertEquals(BuiltInLayouts.FRENCH_ID, s.active.id)
+        val s = select(enabledIds = BuiltInLayouts.HINDI_ID)
+        assertEquals(BuiltInLayouts.HINDI_ID, s.active.id)
     }
 
     /** Adding a language must not move the user off the one they were typing in. */
@@ -81,7 +81,7 @@ class LayoutSelectionTest {
     fun `an explicit pick still wins over the head of the cycle`() {
         val s = select(
             layoutId = BuiltInLayouts.QWERTY_ID,
-            enabledIds = "${BuiltInLayouts.FRENCH_ID},${BuiltInLayouts.QWERTY_ID}",
+            enabledIds = "${BuiltInLayouts.HINDI_ID},${BuiltInLayouts.QWERTY_ID}",
         )
         assertEquals(BuiltInLayouts.QWERTY_ID, s.active.id)
     }
@@ -90,38 +90,38 @@ class LayoutSelectionTest {
     @Test
     fun `a legacy input mode counts as a pick, not as an unset active layout`() {
         val s = select(
-            inputMode = "PROBHAT",
-            enabledIds = "${BuiltInLayouts.FRENCH_ID},${BuiltInLayouts.PROBHAT_ID}",
+            inputMode = "AZERTY",
+            enabledIds = "${BuiltInLayouts.HINDI_ID},${BuiltInLayouts.AZERTY_ID}",
         )
-        assertEquals(BuiltInLayouts.PROBHAT_ID, s.active.id)
+        assertEquals(BuiltInLayouts.AZERTY_ID, s.active.id)
     }
 
-    /** The migration case: an install typing Probhat before the registry existed. */
+    /** The migration case: an install typing AZERTY before the registry existed. */
     @Test
     fun `a stored input mode translates to its built-in layout`() {
-        val s = select(inputMode = "PROBHAT")
-        assertEquals(BuiltInLayouts.PROBHAT_ID, s.active.id)
+        val s = select(inputMode = "AZERTY")
+        assertEquals(BuiltInLayouts.AZERTY_ID, s.active.id)
         assertEquals(
             "the derived language has to match what was stored, or the dictionary changes",
-            "bn",
+            "en",
             s.active.language().id,
         )
     }
 
     @Test
     fun `stored enabled modes translate to their built-in layouts`() {
-        val s = select(enabledModes = "ENGLISH,PROBHAT,JATIYA")
+        val s = select(enabledModes = "ENGLISH,AZERTY,DVORAK")
         assertEquals(
-            listOf(BuiltInLayouts.QWERTY_ID, BuiltInLayouts.PROBHAT_ID, BuiltInLayouts.JATIYA_ID),
+            listOf(BuiltInLayouts.QWERTY_ID, BuiltInLayouts.AZERTY_ID, BuiltInLayouts.DVORAK_ID),
             s.enabledLayoutIds,
         )
-        // Probhat and Jatiya are both Bengali, so the languages dedupe to two.
-        assertEquals(listOf("en", "bn"), s.enabledLanguages.map { it.id })
+        // All three are English, so the languages dedupe to one.
+        assertEquals(listOf("en"), s.enabledLanguages.map { it.id })
     }
 
     @Test
     fun `a stored layout id wins over the legacy input mode`() {
-        val s = select(layoutId = BuiltInLayouts.DVORAK_ID, inputMode = "PROBHAT")
+        val s = select(layoutId = BuiltInLayouts.DVORAK_ID, inputMode = "AZERTY")
         assertEquals(BuiltInLayouts.DVORAK_ID, s.active.id)
         assertEquals("en", s.active.language().id)
     }
@@ -133,12 +133,12 @@ class LayoutSelectionTest {
 
     @Test
     fun `a custom layout supplies its own language`() {
-        val mine = LayoutSpec(id = "custom_1", name = "My Bengali", langId = "bn")
+        val mine = LayoutSpec(id = "custom_1", name = "My Telugu", langId = "te")
         val s = select(layoutId = "custom_1", custom = listOf(mine))
         assertEquals("custom_1", s.active.id)
         assertEquals(
             "a custom layout inherits everything language-shaped from its langId",
-            "bn",
+            "te",
             s.active.language().id,
         )
     }
@@ -174,11 +174,11 @@ class LayoutSelectionTest {
 
     @Test
     fun `an edited built-in keeps its slot and its id`() {
-        val edited = BuiltInLayouts.PROBHAT.copy(name = "My Probhat")
-        val s = select(layoutId = BuiltInLayouts.PROBHAT_ID, custom = listOf(edited))
-        assertEquals(BuiltInLayouts.PROBHAT_ID, s.active.id)
-        assertEquals("My Probhat", s.active.name)
-        assertEquals("bn", s.active.language().id)
+        val edited = BuiltInLayouts.HINDI.copy(name = "My Hindi")
+        val s = select(layoutId = BuiltInLayouts.HINDI_ID, custom = listOf(edited))
+        assertEquals(BuiltInLayouts.HINDI_ID, s.active.id)
+        assertEquals("My Hindi", s.active.name)
+        assertEquals("hi", s.active.language().id)
     }
 
     // ---- the fancy collapse: 22 per-style layouts became one -------------
@@ -229,10 +229,10 @@ class LayoutSelectionTest {
     @Test
     fun `the fancy tool goes back to the layout it came from`() {
         assertEquals(
-            BuiltInLayouts.PROBHAT_ID,
+            BuiltInLayouts.HINDI_ID,
             layoutAfterFancy(
-                BuiltInLayouts.PROBHAT_ID,
-                listOf(BuiltInLayouts.QWERTY_ID, BuiltInLayouts.PROBHAT_ID),
+                BuiltInLayouts.HINDI_ID,
+                listOf(BuiltInLayouts.QWERTY_ID, BuiltInLayouts.HINDI_ID),
             ),
         )
     }
@@ -241,7 +241,7 @@ class LayoutSelectionTest {
     fun `a layout turned off while fancy was on is not landed on`() {
         assertEquals(
             BuiltInLayouts.QWERTY_ID,
-            layoutAfterFancy(BuiltInLayouts.PROBHAT_ID, listOf(BuiltInLayouts.QWERTY_ID)),
+            layoutAfterFancy(BuiltInLayouts.HINDI_ID, listOf(BuiltInLayouts.QWERTY_ID)),
         )
     }
 

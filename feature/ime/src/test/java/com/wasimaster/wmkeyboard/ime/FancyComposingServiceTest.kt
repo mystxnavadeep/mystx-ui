@@ -10,7 +10,8 @@ import com.wasimaster.wmkeyboard.core.prediction.Trie
 import com.wasimaster.wmkeyboard.core.prediction.UserLexicon
 import com.wasimaster.wmkeyboard.core.script.FancyAssembly
 import com.wasimaster.wmkeyboard.core.script.FancyStyles
-import com.wasimaster.wmkeyboard.core.script.LanguageRegistry
+import com.wasimaster.wmkeyboard.core.script.LanguageDef
+import com.wasimaster.wmkeyboard.core.script.ScriptId
 import com.wasimaster.wmkeyboard.core.transliteration.BengaliPhoneticIndex
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -59,7 +60,7 @@ class FancyComposingServiceTest {
         seedState(
             service,
             glideReadyState(fieldNoSuggestions = false).copy(
-                language = LanguageRegistry.byId(FancyStyles.LANG_ID),
+                language = LanguageDef(FancyStyles.LANG_ID, "Fancy", "Fancy", ScriptId.LATIN, "en-US", emptyList()),
                 activeFancyStyleId = style,
             ),
         )

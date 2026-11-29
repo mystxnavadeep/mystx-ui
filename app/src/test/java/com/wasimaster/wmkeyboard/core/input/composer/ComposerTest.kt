@@ -51,7 +51,7 @@ class ComposerTest {
     @Test
     fun `the Urdu phonetic layout types through the Urdu composer`() {
         val spec = BuiltInLayouts.URDU_PHONETIC
-        assertSame(UrduTransliterateComposer, composerFor(spec.script(), spec.composerType()))
+        assertSame(UrduTransliterateComposer, composerFor(ScriptRegistry[ScriptId.ARABIC], spec.composerType()))
         // Its buffer is roman, so a word half-typed on a Latin keyboard carries
         // into it when the language is switched mid-word (#522).
         assertTrue(UrduTransliterateComposer.isRomanBuffer)
@@ -119,7 +119,7 @@ class ComposerTest {
     @Test
     fun `the Khipro layout types through the Khipro composer`() {
         val spec = BuiltInLayouts.KHIPRO
-        assertSame(KhiproComposer.CLASSIC, composerFor(spec.script(), spec.composerType()))
+        assertSame(KhiproComposer.CLASSIC, composerFor(bengali, spec.composerType()))
         val composer = KhiproComposer.CLASSIC
         assertTrue(composer.isTransliterating)
         // Exact, not phonetic: no Avro ranking pass, only completion.
@@ -156,7 +156,7 @@ class ComposerTest {
     @Test
     fun `the Khipro Dark layout joins consonants only on the slash`() {
         val spec = BuiltInLayouts.KHIPRO_DARK
-        val composer = composerFor(spec.script(), spec.composerType())
+        val composer = composerFor(bengali, spec.composerType())
         assertSame(KhiproComposer.DARK, composer)
         assertEquals("লাগবে", composer.composeBuffer("lagbe"))
         assertEquals("ন্ত্র্য", composer.composeBuffer("ntrz///"))
@@ -286,8 +286,8 @@ class ComposerTest {
     @Test
     fun `the Korean built-in resolves end to end to the Hangul composer`() {
         val spec = BuiltInLayouts.KOREAN
-        assertEquals(ScriptId.HANGUL, spec.script().id)
-        assertSame(HangulComposer, composerFor(spec.script(), spec.composerType()))
+        val hangul = ScriptRegistry[ScriptId.HANGUL]
+        assertSame(HangulComposer, composerFor(hangul, spec.composerType()))
     }
 
     @Test

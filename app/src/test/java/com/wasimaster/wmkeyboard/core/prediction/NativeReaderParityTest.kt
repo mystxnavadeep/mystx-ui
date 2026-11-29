@@ -137,7 +137,7 @@ class NativeReaderParityTest {
 
     @Test fun bundledEnglish() = checkDictionary("en (bundled)", bundled("en"))
 
-    @Test fun bundledBengali() = checkDictionary("bn (bundled)", bundled("bn"))
+    @Test fun bundledEnglishAosp() = checkDictionary("en_aosp (bundled)", bundled("en_aosp"))
 
     @Test fun largeSynthetic() = checkDictionary("synthetic large", synthetic())
 

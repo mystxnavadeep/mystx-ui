@@ -9,8 +9,9 @@ import com.wasimaster.wmkeyboard.core.layout.Key
 import com.wasimaster.wmkeyboard.core.layout.KeyAction
 import com.wasimaster.wmkeyboard.core.layout.LayoutSpec
 import com.wasimaster.wmkeyboard.core.layout.composerType
-import com.wasimaster.wmkeyboard.core.layout.language
-import com.wasimaster.wmkeyboard.core.layout.script
+import com.wasimaster.wmkeyboard.core.script.LanguageDef
+import com.wasimaster.wmkeyboard.core.script.ScriptId
+import com.wasimaster.wmkeyboard.core.script.ScriptRegistry
 import com.wasimaster.wmkeyboard.core.prediction.SeedBigrams
 import com.wasimaster.wmkeyboard.core.prediction.SpellingMap
 import com.wasimaster.wmkeyboard.core.prediction.SuggestionEngine
@@ -83,6 +84,8 @@ class PhoneticEnglishServiceTest {
         field.isAccessible = true
         field.set(service, engine(autoEnglish))
         val avro = BuiltInLayouts.AVRO
+        val bengali = LanguageDef("bn", "বাংলা", "Bengali", ScriptId.BENGALI, "bn-BD", emptyList())
+        val bengaliScript = ScriptRegistry[ScriptId.BENGALI]
         seedState(
             service,
             glideReadyState(
@@ -97,9 +100,9 @@ class PhoneticEnglishServiceTest {
                 ),
                 fieldNoSuggestions = false,
             ).copy(
-                language = avro.language(),
-                script = avro.script(),
-                composer = composerFor(avro.script(), avro.composerType()),
+                language = bengali,
+                script = bengaliScript,
+                composer = composerFor(bengaliScript, avro.composerType()),
                 layoutId = avro.id,
             ),
         )

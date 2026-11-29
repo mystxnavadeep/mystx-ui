@@ -4,8 +4,9 @@ import com.wasimaster.wmkeyboard.core.input.composer.composerFor
 import com.wasimaster.wmkeyboard.core.layout.BuiltInLayouts
 import com.wasimaster.wmkeyboard.core.layout.Key
 import com.wasimaster.wmkeyboard.core.layout.composerType
-import com.wasimaster.wmkeyboard.core.layout.language
-import com.wasimaster.wmkeyboard.core.layout.script
+import com.wasimaster.wmkeyboard.core.script.LanguageDef
+import com.wasimaster.wmkeyboard.core.script.ScriptId
+import com.wasimaster.wmkeyboard.core.script.ScriptRegistry
 import com.wasimaster.wmkeyboard.core.settings.HapticSettings
 import com.wasimaster.wmkeyboard.core.settings.KeyboardSettings
 import org.junit.Assert.assertEquals
@@ -25,13 +26,15 @@ class AvroSelectionTypingTest {
 
     private fun avroKeyboard(editor: RecordingEditor): GlideKeyboard {
         val avro = BuiltInLayouts.AVRO
+        val bengali = LanguageDef("bn", "বাংলা", "Bengali", ScriptId.BENGALI, "bn-BD", emptyList())
+        val bengaliScript = ScriptRegistry[ScriptId.BENGALI]
         val (service, _, _) = glideKeyboard(
             glideReadyState(
                 settings = KeyboardSettings(learnFromTyping = false, haptics = HapticSettings(enabled = false)),
             ).copy(
-                language = avro.language(),
-                script = avro.script(),
-                composer = composerFor(avro.script(), avro.composerType()),
+                language = bengali,
+                script = bengaliScript,
+                composer = composerFor(bengaliScript, avro.composerType()),
                 layoutId = avro.id,
             ),
             editor,

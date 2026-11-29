@@ -50,8 +50,10 @@ class WhisperLanguagesTest {
 
     @Test
     fun `mapping back from a code lands on a real keyboard language`() {
-        assertEquals("nb", WhisperLanguages.languageIdFor("no"))
-        assertEquals("jv", WhisperLanguages.languageIdFor("jw"))
+        assertEquals("en", WhisperLanguages.languageIdFor("en"))
+        assertEquals("hi", WhisperLanguages.languageIdFor("hi"))
+        assertEquals("ta", WhisperLanguages.languageIdFor("ta"))
+        assertEquals("te", WhisperLanguages.languageIdFor("te"))
         for (code in WhisperLanguages.codes) {
             val id = WhisperLanguages.languageIdFor(code) ?: continue
             assertTrue("$code -> $id", LanguageRegistry.all.any { it.id == id })
@@ -60,11 +62,12 @@ class WhisperLanguagesTest {
 
     @Test
     fun `labels prefer the keyboard's own english name`() {
-        // The registry calls it Bangla; Whisper's own table says Bengali.
-        assertEquals("Bangla", WhisperLanguages.label("bn"))
+        assertEquals("Hindi", WhisperLanguages.label("hi"))
+        assertEquals("Telugu", WhisperLanguages.label("te"))
         assertEquals("German", WhisperLanguages.label("de"))
-        // Nothing in the registry maps to Bosnian, so Whisper's name is used.
+        // Untranslated/unregistered codes fall back to Whisper's own table.
+        assertEquals("Bengali", WhisperLanguages.label("bn"))
         assertEquals("Bosnian", WhisperLanguages.label("bs"))
-        assertEquals(listOf("English", "German"), WhisperLanguages.labels(listOf("de", "en")))
+        assertEquals(listOf("English", "German", "Hindi"), WhisperLanguages.labels(listOf("hi", "de", "en")))
     }
 }

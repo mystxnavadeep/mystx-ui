@@ -58,7 +58,7 @@ class EmojiPhraseLearningTest {
         before.split(' ').forEach { word(service, it) }
         call(service, "learnEmoji", HEART)
         word(service, "see")
-        call(service, "flushLearningBuffer", true)
+        call(service, "flushLearningBuffer", true, true)
     }
 
     @Test

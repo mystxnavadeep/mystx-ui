@@ -1321,7 +1321,7 @@ detekt {
     // `allRules` would also enable rules detekt itself marks as unstable or
     // opinionated; the ruleset in detekt.yml is curated explicitly instead.
     allRules = false
-    parallel = true
+    parallel = false
     ignoreFailures = false
     // Report paths relative to the repo root so findings are clickable from CI
     // logs regardless of where the checkout lives.
@@ -1391,7 +1391,7 @@ fun registerTypeResolvedDetekt(
 
     config.setFrom(rootProject.file("config/detekt/detekt.yml"))
     buildUponDefaultConfig = true
-    parallel = true
+    parallel = false
     ignoreFailures = false
     basePath = rootProject.projectDir.absolutePath
     jvmTarget = "11"

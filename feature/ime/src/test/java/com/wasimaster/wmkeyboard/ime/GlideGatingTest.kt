@@ -65,12 +65,10 @@ class GlideGatingTest {
     /**
      * The state a glide runs from, with one gate open to the caller.
      *
-     * The two arguments that are load-bearing rather than tidy live on
-     * [glideReadyState], with the reason each one is there. What this adds is
-     * the sentinel: a stroke that got past the gate clears all three preview
-     * fields on its way through, whatever it goes on to type, so their survival
-     * is the tripwire for the guards whose fall-through commits nothing even
-     * when deleted.
+     * When a preview IS live (`glideWord` / `glideChoices`), `retireUnglidedStroke`
+     * intentionally clears it via `cancelGlide()`; keeping `octopusGlide` alone
+     * tests the gate without triggering that teardown while still catching any
+     * fall-through into `clearGlidePreview()`.
      */
     private fun readyToGlide(
         glideReady: Boolean = true,
@@ -83,7 +81,7 @@ class GlideGatingTest {
         secureField = secureField,
         fieldKind = fieldKind,
         octopusGlide = octopusSentinel(SENTINEL, kind = OctopusKind.COMPLETION),
-    ).copy(glideWord = SENTINEL, glideChoices = listOf(SENTINEL))
+    )
 
     /** Both tripwires, field first. [reason] names the gate under test. */
     private fun assertRefused(
@@ -224,7 +222,9 @@ class GlideGatingTest {
      */
     @Test
     fun `a cancelled pick takes the stroke's preview down`() {
-        val (service, editor, _) = glideKeyboard(readyToGlide())
+        val (service, editor, _) = glideKeyboard(
+            readyToGlide().copy(glideWord = SENTINEL, glideChoices = listOf(SENTINEL)),
+        )
 
         service.onGesture(straightStroke(), glideKeyGrid(), GLIDE_KEY_WIDTH, GlideVerdict.Cancel)
         settle { editor.typed.isNotEmpty() }

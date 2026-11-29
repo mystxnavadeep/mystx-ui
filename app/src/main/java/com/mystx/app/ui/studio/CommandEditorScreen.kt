@@ -92,7 +92,7 @@ fun CommandEditorScreen(
     }
 
     val globalTemp = prefs.getFloat(PrefKeys.TEMPERATURE, 0.5f)
-    var temperature by rememberSaveable { mutableStateOf(initialCommand?.temperature ?: globalTemp) }
+    var temperature by rememberSaveable { mutableFloatStateOf(initialCommand?.temperature ?: globalTemp) }
     var useCustomTemp by rememberSaveable { mutableStateOf(initialCommand?.temperature != null) }
 
     val initialPrompt = initialCommand?.promptTemplate ?: "Rewrite the following text:\n\n{text}"

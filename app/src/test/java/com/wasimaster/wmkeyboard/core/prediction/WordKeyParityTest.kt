@@ -175,7 +175,7 @@ class WordKeyParityTest {
 
     private fun lists(): List<Pair<String, List<String>>> {
         val out = ArrayList<Pair<String, List<String>>>()
-        for (name in listOf("en", "bn")) {
+        for (name in listOf("en", "en_aosp")) {
             val file = listOf(File("dictionaries-src/$name.txt"), File("app/dictionaries-src/$name.txt")).first { it.exists() }
             out += "$name (bundled)" to file.inputStream().use { DictionaryLoader.loadEntries(it) }.map { it.first }
         }

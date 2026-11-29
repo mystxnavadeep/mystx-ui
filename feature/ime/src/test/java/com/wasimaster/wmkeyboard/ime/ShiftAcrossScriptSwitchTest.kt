@@ -45,10 +45,10 @@ class ShiftAcrossScriptSwitchTest {
     fun `an auto shift from English does not open Arabic on its shift layer`() {
         val service = keyboardOn(ShiftState.ON)
 
-        service.onLayoutSelected(BuiltInLayouts.ARABIC_ID)
+        service.onLayoutSelected(BuiltInLayouts.HINDI_ID)
 
         val state = service.uiState.value
-        assertEquals(ScriptId.ARABIC, state.script.id)
+        assertEquals(ScriptId.DEVANAGARI, state.script.id)
         assertEquals(ShiftState.OFF, state.shiftState)
         assertFalse(state.shiftPressedByUser)
     }
@@ -57,7 +57,7 @@ class ShiftAcrossScriptSwitchTest {
     fun `caps lock does not carry onto Arabic either`() {
         val service = keyboardOn(ShiftState.CAPS_LOCK, pressedByUser = true)
 
-        service.onLayoutSelected(BuiltInLayouts.ARABIC_ID)
+        service.onLayoutSelected(BuiltInLayouts.HINDI_ID)
 
         assertEquals(ShiftState.OFF, service.uiState.value.shiftState)
     }
@@ -66,10 +66,10 @@ class ShiftAcrossScriptSwitchTest {
     fun `a shift between two cased scripts is left alone`() {
         val service = keyboardOn(ShiftState.CAPS_LOCK, pressedByUser = true)
 
-        service.onLayoutSelected(BuiltInLayouts.RUSSIAN.id)
+        service.onLayoutSelected(BuiltInLayouts.AZERTY_ID)
 
         val state = service.uiState.value
-        assertEquals(ScriptId.CYRILLIC, state.script.id)
+        assertEquals(ScriptId.LATIN, state.script.id)
         assertEquals(ShiftState.CAPS_LOCK, state.shiftState)
     }
 

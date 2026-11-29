@@ -2,6 +2,7 @@ package com.wasimaster.wmkeyboard.core.layout
 
 import java.io.File
 import kotlin.system.measureTimeMillis
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 

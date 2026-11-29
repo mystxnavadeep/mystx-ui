@@ -5,7 +5,10 @@
     <string name="service_status_inactive">निष्क्रिय</string>
     <string name="service_enable">सक्रिय करें</string>
     <string name="dashboard_api_keys_title">API कुंजियाँ</string>
-    <string name="dashboard_keys_configured">%1$d कुंजियाँ कॉन्फ़िगर की गईं</string>
+    <plurals name="dashboard_keys_configured">
+        <item quantity="one">%1$d कुंजी कॉन्फ़िगर की गई</item>
+        <item quantity="other">%1$d कुंजियाँ कॉन्फ़िगर की गईं</item>
+    </plurals>
     <string name="dashboard_add_key_hint">शुरू करने के लिए एक API कुंजी जोड़ें।</string>
     <string name="keys_title">API कुंजियाँ</string>
     <string name="keys_api_key_label">API कुंजी</string>
@@ -121,7 +124,10 @@
     <string name="keys_endpoint_needs_v1">एंडपॉइंट उपलब्ध है, लेकिन URL /v1 पर समाप्त होना चाहिए (जैसे http://host:11434/v1)।</string>
     <string name="settings_fetch_models">मॉडल लाएँ</string>
     <string name="settings_fetch_models_loading">लाया जा रहा है…</string>
-    <string name="settings_fetch_models_success">%1$d मॉडल लोड हुए</string>
+    <plurals name="settings_fetch_models_success">
+        <item quantity="one">%1$d मॉडल लोड हुआ</item>
+        <item quantity="other">%1$d मॉडल लोड हुए</item>
+    </plurals>
     <string name="settings_fetch_models_empty">कोई मॉडल नहीं मिला। आप फिर भी मैन्युअल रूप से मॉडल दर्ज कर सकते हैं।</string>
     <string name="settings_fetch_models_failed">मॉडल नहीं लाए जा सके। एंडपॉइंट और API कुंजी जाँचें।</string>
 </resources>

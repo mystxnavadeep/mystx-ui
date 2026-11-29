@@ -147,7 +147,7 @@ class UpdateCheckWorker(
         val notificationManager =
             applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && !notificationManager.areNotificationsEnabled()) {
+        if (!notificationManager.areNotificationsEnabled()) {
             return false
         }
 

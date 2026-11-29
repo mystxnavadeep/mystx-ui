@@ -127,6 +127,7 @@ import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Link
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.LocationOn
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Lock
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.MailOutline
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Memory
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Menu
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Mic
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.MoreHoriz
@@ -360,6 +361,7 @@ object BuiltinIcons {
         "LocationOn" to { Icons.Outlined.LocationOn },
         "Lock" to { Icons.Outlined.Lock },
         "MailOutline" to { Icons.Outlined.MailOutline },
+        "Memory" to { Icons.Outlined.Memory },
         "Menu" to { Icons.Outlined.Menu },
         "MenuBook" to { Icons.AutoMirrored.Outlined.MenuBook },
         "Mic" to { Icons.Outlined.Mic },
