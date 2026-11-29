@@ -26,7 +26,10 @@ import org.junit.Test
  */
 class ComposingResumeTest {
 
-    private fun composerOf(spec: LayoutSpec) = composerFor(spec.script(), spec.composerType())
+    private fun composerOf(spec: LayoutSpec): com.wasimaster.wmkeyboard.core.input.composer.Composer {
+        val script = if (spec.langId == "bn") ScriptRegistry[ScriptId.BENGALI] else spec.script()
+        return composerFor(script, spec.composer ?: script.composer)
+    }
 
     private fun resumable(spec: LayoutSpec, hasWordSources: Boolean = true) =
         composingResumable(composerOf(spec), hasWordSources)
@@ -101,7 +104,7 @@ class ComposingResumeTest {
         // buffer, which is the whole test. They still commit ordinary keystrokes
         // straight through — the resumed word is the only thing they compose.
         for (spec in listOf(BuiltInLayouts.PROBHAT, BuiltInLayouts.JATIYA, BuiltInLayouts.BSTI)) {
-            val composer = composerFor(ScriptRegistry[ScriptId.BENGALI], spec.composerType())
+            val composer = composerOf(spec)
             assertTrue(spec.id, composer.isClusterShaping)
             assertTrue(spec.id, composingResumable(composer, hasWordSources = true))
         }
@@ -315,7 +318,7 @@ class ComposingResumeTest {
         // and its hasant dangling — where the field's own backspace would have
         // taken ন্ত off as one unit. The buffer is the field's text, so it has
         // to answer the same way; the branch asks the composer for this length.
-        val probhat = composerFor(ScriptRegistry[ScriptId.BENGALI], BuiltInLayouts.PROBHAT.composerType())
+        val probhat = composerOf(BuiltInLayouts.PROBHAT)
         assertEquals(3, probhat.deleteLength("কিন্ত"))
         // A consonant and the kar hanging off it are one visual unit too.
         assertEquals(2, probhat.deleteLength("বাংলা"))

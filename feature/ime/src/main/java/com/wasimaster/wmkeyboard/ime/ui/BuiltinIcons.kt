@@ -41,6 +41,7 @@ import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.BarChart
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.BatterySaver
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Blinds
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Bolt
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.BugReport
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Calculate
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.CalendarMonth
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Call
@@ -71,6 +72,7 @@ import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Done
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.DragHandle
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Draw
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Edit
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.EditCalendar
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.EditNote
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.EmojiEmotions
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.EmojiFlags
@@ -156,6 +158,7 @@ import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.QrCode2
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.QrCodeScanner
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.QueryStats
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Quickreply
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.RecordVoiceOver
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Refresh
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Remove
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Repeat
@@ -196,6 +199,7 @@ import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.TouchApp
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Translate
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.TravelExplore
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Tune
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Tv
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Umbrella
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.VerticalSplit
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Vibration
@@ -264,6 +268,7 @@ object BuiltinIcons {
         "BatterySaver" to { Icons.Outlined.BatterySaver },
         "Blinds" to { Icons.Outlined.Blinds },
         "Bolt" to { Icons.Outlined.Bolt },
+        "BugReport" to { Icons.Outlined.BugReport },
         "Calculate" to { Icons.Outlined.Calculate },
         "CalendarMonth" to { Icons.Outlined.CalendarMonth },
         "Call" to { Icons.Outlined.Call },
@@ -296,6 +301,7 @@ object BuiltinIcons {
         "DragHandle" to { Icons.Outlined.DragHandle },
         "Draw" to { Icons.Outlined.Draw },
         "Edit" to { Icons.Outlined.Edit },
+        "EditCalendar" to { Icons.Outlined.EditCalendar },
         "EditNote" to { Icons.Outlined.EditNote },
         "EmojiEmotions" to { Icons.Outlined.EmojiEmotions },
         "EmojiFlags" to { Icons.Outlined.EmojiFlags },
@@ -394,6 +400,7 @@ object BuiltinIcons {
         "QrCodeScanner" to { Icons.Outlined.QrCodeScanner },
         "QueryStats" to { Icons.Outlined.QueryStats },
         "Quickreply" to { Icons.Outlined.Quickreply },
+        "RecordVoiceOver" to { Icons.Outlined.RecordVoiceOver },
         "Redo" to { Icons.AutoMirrored.Outlined.Redo },
         "Refresh" to { Icons.Outlined.Refresh },
         "Remove" to { Icons.Outlined.Remove },
@@ -442,6 +449,7 @@ object BuiltinIcons {
         "Translate" to { Icons.Outlined.Translate },
         "TravelExplore" to { Icons.Outlined.TravelExplore },
         "Tune" to { Icons.Outlined.Tune },
+        "Tv" to { Icons.Outlined.Tv },
         "Umbrella" to { Icons.Outlined.Umbrella },
         "Undo" to { Icons.AutoMirrored.Outlined.Undo },
         "VerticalSplit" to { Icons.Outlined.VerticalSplit },

@@ -26,8 +26,8 @@ import java.util.concurrent.atomic.AtomicReference
 @Composable
 fun PdfReaderScreen(
     pdfUri: Uri,
-    onClose: () -> Unit,
     viewModel: PdfViewModel = viewModel(),
+    onClose: () -> Unit
 ) {
     val context = LocalContext.current
     val view = LocalView.current

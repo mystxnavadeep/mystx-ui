@@ -309,7 +309,6 @@ fun PdfViewerScreen(
         }
     }
 
-    val outlineStatus by viewModel.outline.collectAsStateWithLifecycle()
     val currentOnSelectionChanged by rememberUpdatedState(onSelectionChanged)
     val channel = remember(viewModel) {
         PdfJsChannel(viewModel) { text -> currentOnSelectionChanged(text) }
