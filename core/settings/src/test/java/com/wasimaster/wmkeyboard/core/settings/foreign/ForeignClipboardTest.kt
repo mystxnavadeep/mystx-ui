@@ -21,7 +21,8 @@ class ForeignClipboardTest {
         )!!
         assertEquals(listOf("newest", "pinned one"), clips.map { it.text })
         assertTrue(clips.last().pinned)
-        assertEquals(3000L, clips.first().timestamp)
+        // Small values (< year 2100 in seconds) are normalized from seconds to milliseconds.
+        assertEquals(3_000_000L, clips.first().timestamp)
     }
 
     @Test

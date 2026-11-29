@@ -41,14 +41,14 @@ class SymbolsPageTest {
 
     @Test
     fun `the shipped pages QWERTY and French carry count as borrowed`() {
-        // QWERTY holds the shared page as a layer of its own, French a copy
-        // with the euro on it; neither is a page anyone wrote.
+        // QWERTY holds the shared page as a layer of its own; AZERTY inherits it.
         val qwerty = BuiltInLayouts.QWERTY.compile(LayoutLayer.SYMBOLS, SymbolsPage.NUMBER_PAD)
-        val french = BuiltInLayouts.FRENCH.compile(LayoutLayer.SYMBOLS, SymbolsPage.NUMBER_PAD)
+        val azerty = BuiltInLayouts.AZERTY.compile(LayoutLayer.SYMBOLS, SymbolsPage.NUMBER_PAD)
 
         assertEquals("{&=", qwerty.rows[2].first().label)
-        assertEquals("{&=", french.rows[2].first().label)
-        assertEquals("€", french.rows.first()[1].label)
+        assertEquals("{&=", azerty.rows[2].first().label)
+        assertTrue(BuiltInLayouts.QWERTY.borrowsSymbolsPage())
+        assertTrue(BuiltInLayouts.AZERTY.borrowsSymbolsPage())
     }
 
     @Test

@@ -188,7 +188,13 @@ fun KeyboardLayout.arrangedBy(rules: BottomRowRules): ArrangedGrid {
 
     if (applied.isEmpty() && !repaired) return untouched
     return ArrangedGrid(
-        layout = copy(rows = seats.map { row -> row.map { it.key } }),
+        layout = copy(
+            rows = seats.mapIndexed { r, row ->
+                val orig = rows[r]
+                if (row.size == orig.size && row.indices.all { i -> row[i].key === orig[i] }) orig
+                else row.map { it.key }
+            },
+        ),
         source = this,
         columns = seats.map { row -> row.map { it.from } },
         applied = applied,

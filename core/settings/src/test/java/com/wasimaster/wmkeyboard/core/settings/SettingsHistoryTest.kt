@@ -68,7 +68,7 @@ class SettingsHistoryTest {
     }
 
     @Test
-    fun `quick changes to one setting coalesce, and cancel out when back where they started`() = runBlocking {
+    fun `quick changes to one setting coalesce, and cancel out when back where they started`(): Unit = runBlocking {
         var now = 1_000L
         val dir = Files.createTempDirectory("history").toFile()
         val history = SettingsHistory(dir) { now }
@@ -88,10 +88,11 @@ class SettingsHistoryTest {
         history.record(SettingsHistory.Kind.EDIT, change(58, 52))
         assertTrue(history.batches.value.isEmpty())
         dir.deleteRecursively()
+        Unit
     }
 
     @Test
-    fun `an undo marks what it undid, and the file reads back`() = runBlocking {
+    fun `an undo marks what it undid, and the file reads back`(): Unit = runBlocking {
         var now = 1_000L
         val dir = Files.createTempDirectory("history").toFile()
         val history = SettingsHistory(dir) { now }
@@ -112,10 +113,11 @@ class SettingsHistoryTest {
         assertTrue(reread.batches.value.first { it.id == edit.id }.undone)
         assertFalse(reread.batches.value.first { it.id != edit.id }.undoable)
         dir.deleteRecursively()
+        Unit
     }
 
     @Test
-    fun `redo takes back the newest plain undo, and a new change ends it`() = runBlocking {
+    fun `redo takes back the newest plain undo, and a new change ends it`(): Unit = runBlocking {
         var now = 1_000L
         val dir = Files.createTempDirectory("history").toFile()
         val history = SettingsHistory(dir) { now }
@@ -150,10 +152,11 @@ class SettingsHistoryTest {
         reread.load()
         assertEquals("key_sound_title", reread.batches.value.first { it.id == edit.id }.row)
         dir.deleteRecursively()
+        Unit
     }
 
     @Test
-    fun `a restore point holds settings and not secrets`() = runBlocking {
+    fun `a restore point holds settings and not secrets`(): Unit = runBlocking {
         val dir = Files.createTempDirectory("history").toFile()
         val history = SettingsHistory(dir)
         val prefs = mutablePreferencesOf(height to 52, secret to "k", signal to 4)
@@ -162,5 +165,6 @@ class SettingsHistoryTest {
         assertEquals(1, point.count)
         assertEquals(listOf("key_height"), history.pointEntries(point.id)?.map { it.name })
         dir.deleteRecursively()
+        Unit
     }
 }

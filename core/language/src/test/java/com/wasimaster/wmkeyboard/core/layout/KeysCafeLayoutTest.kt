@@ -306,9 +306,9 @@ class KeysCafeLayoutTest {
     @Test
     fun `the declared language seeds the picker`() {
         assertTrue(converted(fullGrid()).guessedLangId in setOf("en", "en_us"))
-        // Cyrillic letters under an English tag: the tag is a fact and wins.
-        val tagged = converted(share(row(ROW_LETTERS, key("й", 'й'.code), space(), delete()), language = "ru", country = "RU"))
-        assertTrue(tagged.guessedLangId.startsWith("ru"))
+        // Cyrillic letters under a Hindi tag: the tag is a fact and wins.
+        val tagged = converted(share(row(ROW_LETTERS, key("й", 'й'.code), space(), delete()), language = "hi", country = "IN"))
+        assertTrue(tagged.guessedLangId.startsWith("hi"))
     }
 
     @Test

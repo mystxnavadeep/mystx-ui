@@ -36,8 +36,8 @@ object AiPictureText {
 
     const val CHAT_REQUEST: String = "Write out this chat."
 
-    private val ME = Regex("^\\s*[*_]*\\s*(me|i|you \\(me\\)|owner)\\s*[*_]*\\s*[:：]\\s*", RegexOption.IGNORE_CASE)
-    private val THEM = Regex("^\\s*[*_]*\\s*(them|they|other|contact)\\s*[*_]*\\s*[:：]\\s*", RegexOption.IGNORE_CASE)
+    private val ME = Regex("^\\s*[*_]*\\s*(me|i|you \\(me\\)|owner)\\s*[*_]*\\s*[:：]\\s*[*_]*\\s*", RegexOption.IGNORE_CASE)
+    private val THEM = Regex("^\\s*[*_]*\\s*(them|they|other|contact)\\s*[*_]*\\s*[:：]\\s*[*_]*\\s*", RegexOption.IGNORE_CASE)
 
     /**
      * The describer's transcript of a chat screenshot as turns. A line with

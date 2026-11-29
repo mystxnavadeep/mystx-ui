@@ -26,7 +26,8 @@ class DesktopLayoutTest {
         val converted = DesktopLayouts.convertAll(DesktopKeymapsTest.KLC, "lttest.klc").single()
         assertEquals(ForeignSource.WINDOWS_KLC, converted.source)
         assertEquals("Lithuanian Test", converted.layout.name)
-        assertEquals("lt", converted.guessedLangId)
+        // Lithuanian is excluded in the 4-language build so it falls back to English.
+        assertEquals("en", converted.guessedLangId)
         // AltGr first, then ą from the number row, which has too few letters
         // to be a row of its own and is built on a.
         assertEquals(listOf("á", "ą"), converted.key("a").longPress)

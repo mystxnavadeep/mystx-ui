@@ -185,10 +185,10 @@ class UnexpectedLayoutTest {
 
     @Test
     fun `a CleverKeys language seeds the language`() {
-        val text = """<keyboard language="de"><row><key c="a"/><key c="b"/></row></keyboard>"""
-        assertEquals("de", converted(text).guessedLangId)
+        val text = """<keyboard language="hi"><row><key c="a"/><key c="b"/></row></keyboard>"""
+        assertEquals("hi", converted(text).guessedLangId)
         // The caller's binding wins over the file's.
-        assertEquals("fr", UnexpectedLayouts.convert(text, "x", languageTag = "fr")?.guessedLangId)
+        assertEquals("te", UnexpectedLayouts.convert(text, "x", languageTag = "te")?.guessedLangId)
     }
 
     // ---- key values ----

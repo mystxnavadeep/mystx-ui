@@ -196,8 +196,8 @@ class VarnamScheme private constructor(
  */
 object VarnamSchemes {
 
-    /** Malayalam, Tamil, Telugu and Kannada: where the walk adds to the strip (see [VarnamScheme]). */
-    val languages: Set<String> = setOf("ml", "ta", "te", "kn")
+    /** Tamil and Telugu: where the walk adds to the strip (see [VarnamScheme]). */
+    val languages: Set<String> = setOf("ta", "te")
 
     /** Opens an asset by path; null where there is none. */
     @Volatile

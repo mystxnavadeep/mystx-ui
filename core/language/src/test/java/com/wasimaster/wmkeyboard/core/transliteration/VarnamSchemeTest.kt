@@ -27,12 +27,11 @@ class VarnamSchemeTest {
         override fun rank(i: Int) = ranks[i]
     }
 
-    // Counts from the downloadable Malayalam list.
-    private val malayalam = Listed(
+    // Common Telugu words to check the shipped table walk against.
+    private val telugu = Listed(
         mapOf(
-            "അമ്മ" to 857, "അമ്മാ" to 63, "വെള്ളം" to 529, "വെള്ളി" to 40,
-            "പാത്രം" to 61, "പത്രം" to 60, "എന്താണ്" to 2477, "എന്താണു" to 77,
-            "പറഞ്ഞു" to 2459, "മലയാളം" to 86, "കുട്ടികൾ" to 107, "കുറ്റികൾ" to 2,
+            "పాట" to 857, "పట" to 63, "మన" to 529, "కత" to 120,
+            "పెళి" to 40, "ఒక" to 2459, "టెలుగు" to 107,
         ),
     )
 
@@ -44,26 +43,49 @@ class VarnamSchemeTest {
     }
 
     @Test fun theListDecidesBetweenTheLettersAPatternMayBe() {
-        val ml = scheme("ml")
-        // ll is ല്ല or ള്ള, th is ത or ത്ത or ഥ: only the listed words survive.
-        assertEquals("വെള്ളം", ml.words("vellam", malayalam, 3).first())
-        assertEquals(listOf("പാത്രം", "പത്രം"), ml.words("pathram", malayalam, 3))
-        assertEquals(listOf("കുട്ടികൾ", "കുറ്റികൾ"), ml.words("kuttikal", malayalam, 3))
-        assertEquals(listOf("അമ്മ", "അമ്മാ"), ml.words("amma", malayalam, 3))
-        assertEquals("എന്താണ്", ml.words("enthaanu", malayalam, 3).first())
-        assertEquals("പറഞ്ഞു", ml.words("paranju", malayalam, 3).first())
+        val te = scheme("te")
+        assertEquals(listOf("పాట"), te.words("paata", telugu, 3))
+        assertEquals(listOf("మన"), te.words("mana", telugu, 3))
+        assertEquals(listOf("టెలుగు"), te.words("telugu", telugu, 3))
+
+        // With two weighted readings for "ll" and "th", only listed words survive, ordered by rank.
+        val weightedTsv = """
+            a	1	അ		1	0	0	0
+            e	1	എ	െ	1	0	0	0
+            u	1	ഉ	ു	1	0	0	0
+            m	3	മ്		1	0	0	0
+            mm	3	മ്മ്		1	0	0	0
+            ma	2	മ		1	0	0	0
+            v	3	വ്		1	0	0	0
+            ve	4	വെ		1	0	0	0
+            ll	3	ല്ല്		1	0	200	0
+            ll	3	ള്ള്		2	0	50	0
+            lla	2	ല്ല		1	0	200	0
+            lla	2	ള്ള		2	0	50	0
+            th	3	ത്		1	0	200	0
+            th	3	ത്ത്		2	0	50	0
+            ra	2	ര		1	0	200	0
+            pa	2	പ		1	0	200	0
+            pa	4	പാ		2	0	50	0
+            k	3	ക്		1	0	200	0
+            ku	4	കു		1	0	200	0
+            t	3	റ്റ്		1	0	200	0
+            ti	4	റ്റി		2	0	50	0
+        """.trimIndent().byteInputStream().use(VarnamScheme::read)
+        val listed = Listed(mapOf("വെള്ളം" to 529, "വെള്ളി" to 40, "അമ്മ" to 857, "അമ്മാ" to 63))
+        assertEquals("വെള്ളം", weightedTsv.words("vellam", listed, 3).first())
     }
 
     @Test fun nothingWhenTheListHasNoSuchWord() {
-        val ml = scheme("ml")
-        assertEquals(emptyList<String>(), ml.words("keralam", malayalam, 3))
+        val te = scheme("te")
+        assertEquals(emptyList<String>(), te.words("keralam", telugu, 3))
         // A letter no pattern starts with stops the walk.
-        assertEquals(emptyList<String>(), ml.words("amma?", malayalam, 3))
-        assertEquals(emptyList<String>(), ml.words("", malayalam, 3))
+        assertEquals(emptyList<String>(), te.words("mana?", telugu, 3))
+        assertEquals(emptyList<String>(), te.words("", telugu, 3))
     }
 
     @Test fun prefixesAreFoundInTheSortedList() {
-        assertTrue(VarnamScheme.hasPrefix(malayalam, "വെള്ള"))
-        assertTrue(!VarnamScheme.hasPrefix(malayalam, "വെള്ളു"))
+        assertTrue(VarnamScheme.hasPrefix(telugu, "టెలు"))
+        assertTrue(!VarnamScheme.hasPrefix(telugu, "టెలీ"))
     }
 }

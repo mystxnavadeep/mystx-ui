@@ -190,7 +190,7 @@ class ForeignBackupTest {
             float settings
             {}
             string settings
-            {"theme_colors":"Night","enabled_subtypes":"en-US§KeyboardLayoutSet=MAIN:qwerty;de§KeyboardLayoutSet=MAIN:$layoutFile","user_colors_Night":"[{\"name\":\"background\",\"color\":-16777216,\"auto\":false},{\"name\":\"keys\",\"color\":-14540254,\"auto\":false}]"}
+            {"theme_colors":"Night","enabled_subtypes":"en-US§KeyboardLayoutSet=MAIN:qwerty;hi§KeyboardLayoutSet=MAIN:$layoutFile","user_colors_Night":"[{\"name\":\"background\",\"color\":-16777216,\"auto\":false},{\"name\":\"keys\",\"color\":-14540254,\"auto\":false}]"}
             string set settings
             {}
         """.trimIndent()
@@ -276,13 +276,13 @@ class ForeignBackupTest {
             "jetpref_datastore/florisboard-app-prefs.jetpref" to
                 "b;keyboard__number_row;true\n" +
                 "s;theme__mode;\"ALWAYS_NIGHT\"\n" +
-                "s;localization__subtypes;\"[{\\\"id\\\":1,\\\"primaryLocale\\\":\\\"de_DE\\\"," +
+                "s;localization__subtypes;\"[{\\\"id\\\":1,\\\"primaryLocale\\\":\\\"hi_IN\\\"," +
                 "\\\"layoutMap\\\":{\\\"characters\\\":\\\"org.florisboard.layouts:qwertz\\\"}}]\"",
             "clipboard/clipboard_text_items.json" to "[]",
         )
         val backup = ForeignBackups.read(zip.inputStream())!!
         assertEquals(ForeignKeyboard.FLORISBOARD, backup.keyboard)
-        assertEquals("de", backup.languages.single().langId)
+        assertEquals("hi", backup.languages.single().langId)
         val mapped = backup.settings.associateBy { it.kind }
         assertEquals(true, mapped.getValue(ForeignSettingKind.NUMBER_ROW).value)
         assertEquals(ThemeMode.DARK.name, mapped.getValue(ForeignSettingKind.THEME_MODE).value)
@@ -309,14 +309,14 @@ class ForeignBackupTest {
         // as its XML with the language the user bound it to.
         val text = """
             {"metadata":{"app_version":"1.2.0"},"preferences":{"vibrate_custom":true,
-            "layouts":["latn_qwerty_us",{"kind":"custom","language":"de",
+            "layouts":["latn_qwerty_us",{"kind":"custom","language":"hi",
             "xml":"<keyboard name=\"Mine\"><row><key c=\"a\" ne=\"1\"/><key c=\"b\"/></row></keyboard>"}]}}
         """.trimIndent()
         val backup = ForeignBackups.readText(text)
         assertNotNull(backup)
         val layout = backup!!.layouts.single()
         assertEquals("Mine", layout.converted.layout.name)
-        assertEquals("de", layout.langId)
+        assertEquals("hi", layout.langId)
     }
 
     // ---- Kinetica ----
@@ -350,8 +350,8 @@ class ForeignBackupTest {
                 "pref\tstring\tpref_theme_mode\tcustom",
                 "pref\tstring\tpref_theme_color_hex\t#2E7D32",
                 "pref\tstring\tpref_theme_brightness\tsystem",
-                "pref\tstring\tpref_language\tde",
-                "pref\tset\tpref_enabled_languages\tde,en",
+                "pref\tstring\tpref_language\ten",
+                "pref\tset\tpref_enabled_languages\ten,hi",
                 "pref\tstring\tpref_key_arrangement\tqwertz",
                 "pref\tbool\tpref_vibration\tfalse",
                 "pref\tstring\tpref_autocorrect_level\toff",
@@ -360,7 +360,7 @@ class ForeignBackupTest {
                 "word\ten\tgithub\t5",
                 "wcase\ten\tgithub\tGitHub\t3",
                 "word\ten\tqd\t1",
-                "word\tde\thallo\t2",
+                "word\thi\tnamaste\t2",
                 "phrase\ten\tgood\tmorning\t4",
                 "block\ten\tducking",
                 "expand\tbrb\t0\tbe right back",
@@ -381,7 +381,7 @@ class ForeignBackupTest {
         assertEquals(1, theme.result.theme.variants.size)
 
         // The language in use first, with the arrangement the user chose.
-        assertEquals(listOf("de", "en"), backup.languages.map { it.langId })
+        assertEquals(listOf("en", "hi"), backup.languages.map { it.langId })
         assertTrue(backup.languages[0].layoutId.endsWith("qwertz"))
 
         val settings = backup.settings.associateBy { it.kind }
@@ -398,7 +398,7 @@ class ForeignBackupTest {
         assertEquals(listOf("GitHub" to 5), english.candidate.words)
         assertEquals(listOf("good"), english.candidate.ngrams.single().context)
         assertEquals("morning", english.candidate.ngrams.single().word)
-        assertEquals(listOf("hallo" to 2), backup.dictionaries.single { it.langId == "de" }.candidate.words)
+        assertEquals(listOf("namaste" to 2), backup.dictionaries.single { it.langId == "hi" }.candidate.words)
 
         assertEquals(listOf("ducking"), backup.blacklist)
 

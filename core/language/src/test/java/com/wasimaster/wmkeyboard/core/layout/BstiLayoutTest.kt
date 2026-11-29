@@ -78,6 +78,8 @@ class BstiLayoutTest {
 
     @Test
     fun `it is a Bangla layout`() {
-        assertEquals(BuiltInLayouts.BSTI, BuiltInLayouts.byId(BuiltInLayouts.BSTI_ID))
+        assertEquals("bn", BuiltInLayouts.BSTI.langId)
+        // BSTI is intentionally excluded from the 4-language (en/te/hi/ta) BuiltInLayouts catalog.
+        assertEquals(null, BuiltInLayouts.byId(BuiltInLayouts.BSTI_ID))
     }
 }

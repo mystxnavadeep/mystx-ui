@@ -54,8 +54,8 @@ class FutoLayoutTest {
     fun `a declared language is used instead of a guess`() {
         // The one thing this format has that the others do not: it says what
         // language the layout is for, so the picker starts from a fact.
-        val converted = converted("name: x\nlanguages: [fr]\nrows:\n  - letters: a b c")
-        assertEquals("fr", converted.guessedLangId)
+        val converted = converted("name: x\nlanguages: [hi]\nrows:\n  - letters: a b c")
+        assertEquals("hi", converted.guessedLangId)
     }
 
     @Test

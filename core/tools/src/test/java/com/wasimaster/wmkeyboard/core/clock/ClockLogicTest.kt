@@ -317,6 +317,7 @@ class ClockLogicTest {
         // Tel Aviv shares the zone but keeps Israel's name.
         val catalog = ZoneCatalog(object : ZoneNames {
             override fun city(id: String): String? = null
+            override fun canonical(id: String): String = if (id == "Asia/Tel_Aviv") "Asia/Jerusalem" else id
             override fun region(id: String): String? = if (id == "Asia/Jerusalem") "Palestine" else null
             override fun country(code: String): String? = if (code == "IL") "Israel" else null
         })

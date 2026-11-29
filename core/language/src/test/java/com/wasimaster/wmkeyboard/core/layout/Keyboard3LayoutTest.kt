@@ -74,7 +74,9 @@ class Keyboard3LayoutTest {
     fun `touch layout keeps its name, language and source`() {
         val c = converted("latin_touch.xml")
         assertEquals("Test AZERTY", c.layout.name)
-        assertEquals("fr", c.guessedLangId)
+        // French is excluded in the 4-language build, so it falls back to en; supported locales keep their tag.
+        assertEquals("en", c.guessedLangId)
+        assertEquals("hi", Keyboard3Layouts.convert(fixture("latin_touch.xml").replace("fr-t-k0-test", "hi-t-k0-test"), "latin_touch.xml")!!.guessedLangId)
         assertEquals(ForeignSource.KEYBOARD3, c.source)
     }
 
@@ -196,7 +198,7 @@ class Keyboard3LayoutTest {
         val c = converted("hardware_iso.xml")
         assertEquals("Hardware only", c.layout.name)
         assertEquals(ForeignSource.KEYBOARD3, c.source)
-        assertEquals("pcm", c.guessedLangId)
+        assertEquals("en", c.guessedLangId)
         // The letter after l on the home row is kept, with its capital.
         val odot = c.letter("ọ")
         assertNull(odot.shiftLabel)
@@ -223,7 +225,7 @@ class Keyboard3LayoutTest {
     fun `a FlorisBoard file reads its actions and leaves its fn slot to this keyboard`() {
         val c = converted("floris_qwertz.xml")
         assertEquals("Test QWERTZ", c.layout.name)
-        assertEquals("de", c.guessedLangId)
+        assertEquals("en", c.guessedLangId)
         assertTrue(c.letters().any { it.action == KeyAction.Delete })
         assertTrue(c.letters().any { it.action == KeyAction.Enter })
         assertFalse(c.letters().any { it.action == KeyAction.None && it.label.isEmpty() })

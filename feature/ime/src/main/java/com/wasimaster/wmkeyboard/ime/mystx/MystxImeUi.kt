@@ -35,7 +35,7 @@ import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.AutoAwesome
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Check
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Close
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.ContentCopy
-import com.wasimaster.wmkeyboard.ime.R
+import com.wasimaster.wmkeyboard.core.common.R as CommonR
 import androidx.compose.material.icons.Icons
 
 @Composable
@@ -145,7 +145,7 @@ private fun MystxQuickMenuRow(modifier: Modifier = Modifier) {
             ) {
                 Icon(
                     imageVector = Icons.Outlined.Close,
-                    contentDescription = stringResource(R.string.ime_close),
+                    contentDescription = stringResource(CommonR.string.common_close),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(16.dp),
                 )

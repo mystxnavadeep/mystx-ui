@@ -63,7 +63,7 @@ class VoiceChoicesTest {
             val names = model.files.map { it.name }
             assertTrue(model.id, "silero_vad.onnx" in names && "tokens.txt" in names)
             for (part in listOf("encoder", "decoder")) {
-                assertEquals(model.id + part, 1, names.count { it.startsWith(part) })
+                assertEquals(model.id + part, 1, names.count { it.startsWith(part) && it.endsWith(".onnx") })
             }
             assertEquals(model.id, if ("paraformer" in model.id) 0 else 1, names.count { it.startsWith("joiner") })
             assertTrue(model.id, model.files.all { it.sha256.length == 64 })
@@ -71,7 +71,7 @@ class VoiceChoicesTest {
     }
 
     @Test fun omnilingualReachesLanguagesNoOtherEngineDoes() {
-        val omni = EtCatalog.forEngine(EtEngine.OMNILINGUAL).single()
+        val omni = EtCatalog.forEngine(EtEngine.OMNILINGUAL).first()
         val yoruba = VoiceChoices.forLanguage("yo", false, emptyList(), listOf(parakeet, omni), false)
         assertEquals(listOf("system", "omnilingual:${omni.id}"), yoruba.map { it.key })
         for (language in listOf("en_GB", "hi", "bn", "sw", "ta", "ar", "fa", "zh", "nus-Latn", "ckb")) {

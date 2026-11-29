@@ -20,7 +20,8 @@ class OcrLanguagesTest {
         if (reg !== LanguageRegistry.GENERIC) return reg
         val script = when (id) {
             "bn" -> ScriptId.BENGALI
-            "zh", "yue", "ja" -> ScriptId.CJK
+            "zh", "yue" -> ScriptId.HAN
+            "ja" -> ScriptId.JAPANESE
             "ko" -> ScriptId.HANGUL
             "mai" -> ScriptId.DEVANAGARI
             else -> ScriptId.LATIN
