@@ -1,0 +1,279 @@
+name: Mystx UPI CI & Release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: mystx-upi-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+env:
+  WMKB_ENABLE_PLAY_STORE: "false"
+  WMKB_ENABLE_GMS: "false"
+  UNITY_GAME_ID: ${{ secrets.UNITY_GAME_ID }}
+  UNITY_REWARDED_PLACEMENT: ${{ secrets.UNITY_REWARDED_PLACEMENT }}
+  UNITY_TEST_MODE: ${{ secrets.UNITY_TEST_MODE }}
+  GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx6g -Dorg.gradle.daemon=false
+
+jobs:
+  audit:
+    name: Security, 4-Language & ICU Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Audit manifests & code for restricted permissions/APIs
+        run: |
+          python3 - <<'PY'
+          import glob, sys
+          banned = [
+              "BIND_ACCESSIBILITY_SERVICE",
+              "AccessibilityService",
+              "BIND_NOTIFICATION_LISTENER_SERVICE",
+              "NotificationListenerService",
+              "SYSTEM_ALERT_WINDOW",
+              "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+              "QUERY_ALL_PACKAGES",
+              "PACKAGE_USAGE_STATS",
+              "READ_SMS",
+              "READ_CONTACTS",
+              "MANAGE_EXTERNAL_STORAGE",
+              "WRITE_SECURE_SETTINGS",
+              "INTERACT_ACROSS_USERS",
+              "REQUEST_INSTALL_PACKAGES",
+              "DETECT_SCREEN_CAPTURE",
+              "FOREGROUND_SERVICE_SYSTEM_EXEMPTED",
+              "moe.shizuku",
+          ]
+          manifests = [
+              p for p in glob.glob("**/AndroidManifest.xml", recursive=True)
+              if "src/play/" not in p and "src/docShots/" not in p and "/build/" not in p
+          ]
+          bad = []
+          for m in manifests:
+              txt = open(m).read()
+              for b in banned:
+                  if b in txt:
+                      bad.append((m, b))
+          if bad:
+              print("BANNED MANIFEST ENTRIES:", bad)
+              sys.exit(1)
+          print(f"Manifests clean ({len(manifests)} scanned).")
+          PY
+
+      - name: Verify strict 4-language resource trim (en, te, hi, ta)
+        run: |
+          python3 - <<'PY'
+          import glob, os, sys
+          allowed = {"values-hi", "values-ta", "values-te", "values-night"}
+          dirs = sorted(glob.glob("**/src/*/res/values-*", recursive=True))
+          extra = [d for d in dirs if os.path.basename(d) not in allowed]
+          if extra:
+              print("EXTRA LOCALES FOUND:", extra)
+              sys.exit(1)
+          print(f"Locale dirs clean ({len(dirs)} dirs checked).")
+          assert os.path.isfile("app/google-services.json"), "Missing app/google-services.json"
+          PY
+
+      - name: Check ICU regexes
+        run: python3 scripts/check_icu_regexes.py
+
+  tests:
+    name: Rust & Gradle Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Cache Rust builds
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            native/wm-engine
+            native/wm-engine-jni
+
+      - name: Rust unit tests
+        run: cargo test --release --manifest-path native/wm-engine/Cargo.toml
+
+      - name: Konsist architecture & full Gradle unit tests
+        run: ./gradlew :tools:architecture:test unitTests -Pwmkb.skipBenchmarks=true --stacktrace
+
+      - name: Upload test reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: '**/build/reports/tests/'
+          retention-days: 7
+
+  static:
+    name: Detekt, Lint, Licensee & Dex Limits
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Run detektDebug, lintIntlDebug, licensee & checkDexMethodsEnFast
+        run: |
+          ./gradlew :app:detektDebug :app:lintIntlDebug :app:licenseeAndroidIntlRelease :app:checkDexMethodsEnFast --stacktrace
+
+      - name: Upload static analysis reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: static-reports
+          path: |
+            app/build/reports/detekt/
+            app/build/reports/lint-results*
+            app/build/reports/licensee/
+            app/build/reports/dex-methods/
+          retention-days: 7
+
+  build-and-release:
+    name: Build APK & Release
+    needs: [audit, tests, static]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Cache Rust builds
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            native/wm-engine
+            native/wm-engine-jni
+
+      - name: Assemble Intl Debug APK
+        run: ./gradlew :app:assembleIntlDebug --stacktrace
+
+      - name: Verify built APK manifest has zero restricted permissions
+        run: |
+          APK=$(ls app/build/outputs/apk/intl/debug/*.apk | head -n 1)
+          AAPT2=$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort -V | tail -n 1)
+          echo "Inspecting $APK with $AAPT2"
+          PERMS=$("$AAPT2" dump permissions "$APK")
+          echo "$PERMS"
+          for banned in \
+            BIND_ACCESSIBILITY_SERVICE \
+            BIND_NOTIFICATION_LISTENER_SERVICE \
+            SYSTEM_ALERT_WINDOW \
+            REQUEST_IGNORE_BATTERY_OPTIMIZATIONS \
+            QUERY_ALL_PACKAGES \
+            PACKAGE_USAGE_STATS \
+            READ_SMS \
+            READ_CONTACTS \
+            MANAGE_EXTERNAL_STORAGE \
+            WRITE_SECURE_SETTINGS \
+            INTERACT_ACROSS_USERS \
+            REQUEST_INSTALL_PACKAGES \
+            DETECT_SCREEN_CAPTURE \
+            FOREGROUND_SERVICE_SYSTEM_EXEMPTED; do
+            if echo "$PERMS" | grep -q "$banned"; then
+              echo "::error::Built APK contains banned permission: $banned"
+              exit 1
+            fi
+          done
+
+      - name: Add swap for R8 Release build
+        run: |
+          sudo swapoff -a || true
+          dir=/mnt; [ -d "$dir" ] || dir=/
+          sudo fallocate -l 12G "$dir/wmkb.swap"
+          sudo chmod 600 "$dir/wmkb.swap"
+          sudo mkswap "$dir/wmkb.swap" > /dev/null
+          sudo swapon "$dir/wmkb.swap"
+          free -h
+
+      - name: Build Intl Release APK (signed when KEYSTORE_* secrets are configured)
+        id: release_apk
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          mkdir -p release-apks
+          DEBUG_APK=$(ls app/build/outputs/apk/intl/debug/*.apk | head -n 1)
+          cp "$DEBUG_APK" release-apks/Mystx-UPI-v2.0.0-debug.apk
+
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+            export RELEASE_STORE_FILE="release.keystore"
+            export RELEASE_STORE_PASSWORD="$KEYSTORE_PASSWORD"
+            export RELEASE_KEY_ALIAS="$KEY_ALIAS"
+            export RELEASE_KEY_PASSWORD="$KEY_PASSWORD"
+            export KEYSTORE_FILE="release.keystore"
+            ./gradlew :app:assembleIntlRelease --stacktrace
+            SIGNED_APK=$(ls app/build/outputs/apk/intl/release/*.apk | head -n 1)
+            cp "$SIGNED_APK" release-apks/Mystx-UPI-v2.0.0.apk
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+            rm -f release.keystore
+          else
+            ./gradlew :app:assembleIntlRelease --stacktrace
+            UNSIGNED_APK=$(ls app/build/outputs/apk/intl/release/*.apk | head -n 1)
+            cp "$UNSIGNED_APK" release-apks/Mystx-UPI-v2.0.0-release-unsigned.apk
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload APK build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: mystx-upi-apks
+          path: release-apks/*.apk
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SIGNED: ${{ steps.release_apk.outputs.signed }}
+        run: |
+          TAG="v2.0.0"
+          PRERELEASE_FLAG=""
+          TITLE="Mystx UPI Edition v2.0.0"
+          if [ "$SIGNED" != "true" ]; then
+            PRERELEASE_FLAG="--prerelease"
+            TITLE="Mystx UPI Edition v2.0.0 (Unsigned Release + Debug APK)"
+          fi
+          gh release delete "$TAG" --yes >/dev/null 2>&1 || true
+          gh release create "$TAG" release-apks/*.apk \
+            --target "${{ github.sha }}" \
+            --title "$TITLE" \
+            --notes-file release-notes/2.0.0.md \
+            $PRERELEASE_FLAG
