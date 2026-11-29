@@ -1,4 +1,5 @@
 package com.mystx.app.service.discovery
+import org.robolectric.annotation.Config
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -23,7 +24,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
-@org.robolectric.annotation.Config(sdk = [35])
+@Config(sdk = [35])
 class ModelDiscoveryServiceTest {
 
     private lateinit var prefs: SharedPreferences

@@ -1284,9 +1284,7 @@ internal class FileManagerController(
     }
 
     private fun copyToClipboard(text: String) {
-        runCatching {
-            (app.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(null, text))
-        }
+        com.wasimaster.wmkeyboard.ime.ClipboardWriteGate.writeText(app, text, null)
     }
 
     /** The name, the path or a text file's words into the field. Never into a password field. */

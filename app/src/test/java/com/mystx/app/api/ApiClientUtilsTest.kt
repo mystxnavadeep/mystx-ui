@@ -1,4 +1,5 @@
 package com.mystx.app.api
+import org.robolectric.annotation.Config
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -14,7 +15,7 @@ import org.robolectric.RobolectricTestRunner
  * (every call throws, so a parse test would pass vacuously).
  */
 @RunWith(RobolectricTestRunner::class)
-@org.robolectric.annotation.Config(sdk = [35])
+@Config(sdk = [35])
 class ApiClientUtilsTest {
 
     // --- isModelRefusal ---

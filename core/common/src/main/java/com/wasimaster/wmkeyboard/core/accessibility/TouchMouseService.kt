@@ -22,30 +22,51 @@ class TouchMouseService {
 
 class TouchMouse {
     fun reset() = Unit
+
     fun tap(
         @Suppress("UNUSED_PARAMETER") x: Float,
         @Suppress("UNUSED_PARAMETER") y: Float,
         @Suppress("UNUSED_PARAMETER") times: Int = 1,
     ): Boolean = false
+
     fun longPress(
         @Suppress("UNUSED_PARAMETER") x: Float,
         @Suppress("UNUSED_PARAMETER") y: Float,
+        @Suppress("UNUSED_PARAMETER") holdFirstMs: Long = 0L,
     ): Boolean = false
+
+    fun pressDown(
+        @Suppress("UNUSED_PARAMETER") x: Float,
+        @Suppress("UNUSED_PARAMETER") y: Float,
+        @Suppress("UNUSED_PARAMETER") holdMs: Long = 0L,
+    ): Boolean = false
+
+    fun continueTo(
+        @Suppress("UNUSED_PARAMETER") x: Float,
+        @Suppress("UNUSED_PARAMETER") y: Float,
+        @Suppress("UNUSED_PARAMETER") durationMs: Long = 16L,
+        @Suppress("UNUSED_PARAMETER") last: Boolean = false,
+    ): Boolean = false
+
     fun swipe(
         @Suppress("UNUSED_PARAMETER") fromX: Float,
         @Suppress("UNUSED_PARAMETER") fromY: Float,
         @Suppress("UNUSED_PARAMETER") toX: Float,
         @Suppress("UNUSED_PARAMETER") toY: Float,
         @Suppress("UNUSED_PARAMETER") durationMs: Long = 200L,
+        @Suppress("UNUSED_PARAMETER") holdFirstMs: Long = 0L,
     ): Boolean = false
+
     fun startHold(
         @Suppress("UNUSED_PARAMETER") x: Float,
         @Suppress("UNUSED_PARAMETER") y: Float,
     ): Boolean = false
+
     fun moveHold(
         @Suppress("UNUSED_PARAMETER") x: Float,
         @Suppress("UNUSED_PARAMETER") y: Float,
     ): Boolean = false
+
     fun endHold(
         @Suppress("UNUSED_PARAMETER") x: Float,
         @Suppress("UNUSED_PARAMETER") y: Float,

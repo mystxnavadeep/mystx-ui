@@ -17,6 +17,8 @@ class SplitScreenHelperService {
 class SplitScreenHelper {
     fun inSplit(): Boolean = false
     fun toggleSplit(): Boolean = false
+    fun toggleSplitListed(): Boolean = false
+    fun enterSplit(): Boolean = false
     fun freeSplitBounds(): Rect? = null
     suspend fun awaitWindowOf(
         @Suppress("UNUSED_PARAMETER") packageName: String,

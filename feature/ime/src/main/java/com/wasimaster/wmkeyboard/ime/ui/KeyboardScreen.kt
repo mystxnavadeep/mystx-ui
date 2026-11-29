@@ -406,6 +406,9 @@ import com.wasimaster.wmkeyboard.core.settings.ScreenReaderMode
 import com.wasimaster.wmkeyboard.core.settings.ShiftGlideMode
 import kotlinx.coroutines.delay
 import com.wasimaster.wmkeyboard.core.icons.IconSlots
+import com.wasimaster.wmkeyboard.ime.mystx.MystxKeyboardOverlays
+import com.wasimaster.wmkeyboard.ime.mystx.MystxStripContent
+import com.wasimaster.wmkeyboard.ime.mystx.MystxToolbarButton
 import com.wasimaster.wmkeyboard.core.clipboard.ClipEntities
 import com.wasimaster.wmkeyboard.core.clipboard.ClipEntity
 import com.wasimaster.wmkeyboard.core.clipboard.ClipEntityKind
@@ -4678,7 +4681,7 @@ private fun TopBar(
     ) {
         val feedback = LocalKeyPressFeedback.current
         if (!LocalKeyboardPreviewHost.current && !state.voiceStripShown()) {
-            com.wasimaster.wmkeyboard.ime.mystx.MystxToolbarButton(
+            MystxToolbarButton(
                 active = state.mystx.menuOpen || state.mystx.explain != null,
                 busy = state.mystx.busy,
             )
@@ -5242,7 +5245,7 @@ private fun RowScope.StripOfferChips(
             onStripOfferAction(StripOfferAction.ToggleTraditional)
         }
     }
-    if (com.wasimaster.wmkeyboard.ime.mystx.MystxStripContent(state.mystx)) {
+    if (MystxStripContent(state.mystx)) {
         return true
     }
     // Autofill chips take the whole strip while they are up: they
@@ -17057,7 +17060,7 @@ private fun KeyboardBody(
                             ) { CaptureStrip(state, capture) }
                             else -> {
                                 if (!LocalKeyboardPreviewHost.current) {
-                                    com.wasimaster.wmkeyboard.ime.mystx.MystxKeyboardOverlays(state.mystx)
+                                    MystxKeyboardOverlays(state.mystx)
                                 }
                                 // Avro's candidate list, when the phonetic layout's
                                 // language asks for it in a row of its own, sits

@@ -1,4 +1,5 @@
 package com.mystx.app.manager
+import org.robolectric.annotation.Config
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
@@ -10,7 +11,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
-@org.robolectric.annotation.Config(sdk = [35])
+@Config(sdk = [35])
 class CommandStudioTest {
     private lateinit var context: Application
     private lateinit var commandManager: CommandManager

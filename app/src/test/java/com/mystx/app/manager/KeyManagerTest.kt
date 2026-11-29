@@ -1,4 +1,5 @@
 package com.mystx.app.manager
+import org.robolectric.annotation.Config
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
@@ -43,7 +44,7 @@ private class FakeCipher(override var available: Boolean = true) : KeyCipher {
 }
 
 @RunWith(RobolectricTestRunner::class)
-@org.robolectric.annotation.Config(sdk = [35])
+@Config(sdk = [35])
 class KeyManagerTest {
     private lateinit var cipher: FakeCipher
     private lateinit var keyManager: KeyManager
