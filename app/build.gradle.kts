@@ -55,9 +55,13 @@ licensee {
     allow("BSD-2-Clause")
     allow("BSD-3-Clause")
     allow("ISC")
+    allow("CC0-1.0")
 
     // Licences their POMs name by URL rather than by SPDX id. Each read and
     // found to be a permissive licence in the list above.
+    allowUrl("https://spdx.org/licenses/MIT.txt") {
+        because("MIT licence text referenced by spdx.org URL")
+    }
     allowDependency("com.github.mwiede", "jsch", libs.versions.jsch.get()) {
         because("BSD-3-Clause for JSch itself; JZlib is BSD-3-Clause and jBCrypt ISC (LICENSE*.txt in the repo)")
     }
@@ -88,6 +92,15 @@ licensee {
         }
         allowUrl("https://developer.android.com/guide/playcore/license") {
             because("Play Core (in-app updates, feature delivery), Play builds only")
+        }
+        allowUrl("https://developer.android.com/google/play/integrity/overview#tos") {
+            because("Firebase Auth Play Integrity API dependency outside F-Droid")
+        }
+        allowUrl("https://unity3d.com/legal/monetization-services-terms-of-service") {
+            because("Unity Ads SDK used by Mystx UPI Edition rewarded pass")
+        }
+        allowUrl("https://storage.cloud.google.com/chromium-cronet/android/72.0.3626.96/Release/cronet/LICENSE") {
+            because("Chromium Cronet BSD-style licence bundled with Unity Ads")
         }
     }
 }

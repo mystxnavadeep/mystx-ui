@@ -19,7 +19,7 @@ class GlideTuningBudgetTest {
     @Test
     fun `the tuning array carries the budgets in the JNI order`() {
         val values = NativeGlide.tuningArray(GlideBeam.Tuning.DEFAULT)
-        assertEquals(32, values.size)
+        assertEquals(33, values.size)
         assertArrayEquals(
             doubleArrayOf(
                 GlideBeam.MAX_POPS.toDouble(),

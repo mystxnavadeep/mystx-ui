@@ -113,7 +113,7 @@ jobs:
         run: cargo test --release --manifest-path native/wm-engine/Cargo.toml
 
       - name: Konsist architecture & full Gradle unit tests
-        run: ./gradlew :tools:architecture:test unitTests -Pwmkb.skipBenchmarks=true --stacktrace
+        run: ./gradlew :tools:architecture:test unitTests -Pwmkb.skipBenchmarks=true --continue --stacktrace
 
       - name: Upload test reports on failure
         if: failure()
@@ -141,7 +141,7 @@ jobs:
 
       - name: Run detektDebug, lintIntlDebug, licensee & checkDexMethodsEnFast
         run: |
-          ./gradlew :app:detektDebug :app:lintIntlDebug :app:licenseeAndroidIntlRelease :app:checkDexMethodsEnFast --stacktrace
+          ./gradlew :app:detektDebug :app:lintIntlDebug :app:licenseeAndroidIntlRelease :app:checkDexMethodsEnFast --continue --stacktrace
 
       - name: Upload static analysis reports
         if: failure()

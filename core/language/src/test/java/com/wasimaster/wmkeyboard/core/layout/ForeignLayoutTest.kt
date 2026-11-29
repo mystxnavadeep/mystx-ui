@@ -186,13 +186,16 @@ class ForeignLayoutTest {
 
     @Test
     fun `the language is guessed from the letters and never written in`() {
-        val bengali = checkNotNull(ForeignLayouts.fromFlorisJson(fixture("heliboard_bengali.json"), "b.json"))
-        assertEquals("bn", bengali.guessedLangId)
+        val devanagariJson = """[[{"$":"text_key","code":2325,"label":"क"},{"$":"text_key","code":2326,"label":"ख"},{"$":"text_key","code":2327,"label":"ग"}]]"""
+        val hindi = checkNotNull(ForeignLayouts.fromFlorisJson(devanagariJson, "h.json"))
+        assertEquals("hi", hindi.guessedLangId)
+        val unshipped = checkNotNull(ForeignLayouts.fromFlorisJson(fixture("heliboard_bengali.json"), "b.json"))
+        assertEquals("en", unshipped.guessedLangId)
         val latin = checkNotNull(ForeignLayouts.fromFlorisJson(fixture("floris_qwerty.json"), "f.json"))
         assertEquals("en", latin.guessedLangId)
         // Left blank in the layout itself: the guess has to pass in front of
         // someone before it can reach storage and pick a dictionary.
-        assertEquals("", bengali.layout.langId)
+        assertEquals("", hindi.layout.langId)
     }
 
     @Test
@@ -240,13 +243,14 @@ class ForeignLayoutTest {
         // Not a wish, a fact about LayoutCodec.migrateLayout — and the reason
         // withLanguage is the only way out of a conversion. If this ever starts
         // failing, that guard can be reconsidered.
-        val converted = checkNotNull(ForeignLayouts.convert(fixture("heliboard_bengali.json"), "b.json"))
+        val devanagariJson = """[[{"$":"text_key","code":2325,"label":"क"},{"$":"text_key","code":2326,"label":"ख"},{"$":"text_key","code":2327,"label":"ग"}]]"""
+        val converted = checkNotNull(ForeignLayouts.convert(devanagariJson, "h.json"))
         assertEquals("", converted.layout.langId)
         val reread = checkNotNull(LayoutCodec.decode(LayoutCodec.encode(converted.layout)))
         assertEquals("en", reread.langId)
-        // Going through withLanguage is what keeps the Bengali grid Bengali.
-        assertEquals("bn", converted.withLanguage("bn").langId)
-        assertEquals("bn", converted.withLanguage("").langId)
+        // Going through withLanguage is what keeps the Hindi grid Hindi.
+        assertEquals("hi", converted.withLanguage("hi").langId)
+        assertEquals("hi", converted.withLanguage("").langId)
     }
 
     @Test

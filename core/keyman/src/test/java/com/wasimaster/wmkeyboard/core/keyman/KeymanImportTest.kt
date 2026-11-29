@@ -83,11 +83,18 @@ class KeymanImportTest {
      */
     @Test
     fun `the language is guessed but not baked in`() {
-        val converted = KeymanImport.convert(fixture("khmer_angkor"), "khmer_angkor.json")!!
-        assertEquals("", converted.layout.langId)
-        assertTrue("no language guessed", converted.guessedLangId.isNotBlank())
-        assertEquals("km", converted.guessedLangId)
-        assertEquals("bn", converted.withLanguage("bn").langId)
+        val khmer = KeymanImport.convert(fixture("khmer_angkor"), "khmer_angkor.json")!!
+        assertEquals("", khmer.layout.langId)
+        assertEquals("en", khmer.guessedLangId)
+
+        val devanagariJson = javaClass.classLoader!!
+            .getResourceAsStream("keymanweb/gautami_devanagari/touch.json")!!
+            .use { it.readBytes().decodeToString() }
+        val devanagari = KeymanImport.convert(devanagariJson, "gautami_devanagari.json")!!
+        assertEquals("", devanagari.layout.langId)
+        assertEquals("hi", devanagari.guessedLangId)
+        assertEquals("te", devanagari.withLanguage("te").langId)
+        assertEquals("hi", devanagari.withLanguage("").langId)
     }
 
     /** Every import says up front that the rules are absent. */

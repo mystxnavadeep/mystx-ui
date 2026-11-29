@@ -242,11 +242,11 @@ class MultilingLayoutTest {
         return """
             OK_Settings_Begin
             __V.co0::ff000000::X
-            __DIYs.de::Mein%20QWERTZ%0APad::S
-            __DIYs..Lde::Mein%20QWERTZ::S
-            __Mein QWERTZde::$body::S
-            __Padde::${diy.replace("\n", "%0A")}::S
-            __Mein QWERTZ.Lde::$body::S
+            __DIYs.hi::Mein%20QWERTZ%0APad::S
+            __DIYs..Lhi::Mein%20QWERTZ::S
+            __Mein QWERTZhi::$body::S
+            __Padhi::${diy.replace("\n", "%0A")}::S
+            __Mein QWERTZ.Lhi::$body::S
             OK_Settings_End
         """.trimIndent()
     }
@@ -255,7 +255,7 @@ class MultilingLayoutTest {
     fun `a settings export carries every layout with its language`() {
         val all = MultilingLayouts.convertAll(settingsExport(), "backup.txt")
         assertEquals(listOf("Mein QWERTZ", "Pad"), all.map { it.layout.name })
-        assertTrue(all.all { it.guessedLangId == "de" })
+        assertTrue(all.all { it.guessedLangId == "hi" })
     }
 
     // ---- what is dropped ----
