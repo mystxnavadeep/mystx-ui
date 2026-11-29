@@ -7,7 +7,7 @@ use std::collections::HashSet;
 
 /// The bundled toneless inventory.
 pub const SYLLABLES: &str =
-    include_str!("../../../../app/src/main/assets/dictionaries/jyutping_syllables.txt");
+    include_str!("../../data/cjk/jyutping_syllables.txt");
 
 /// Longest toneless syllable (`gwaang`).
 const MAX_SYLLABLE: usize = 6;

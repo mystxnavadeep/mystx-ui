@@ -11,7 +11,7 @@ use std::collections::HashMap;
 macro_rules! asset {
     ($name:literal) => {
         include_str!(concat!(
-            "../../../../app/src/main/assets/dictionaries/",
+            "../../data/cjk/",
             $name
         ))
     };

@@ -11,7 +11,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 /// The bundled inventory, one toneless syllable per line.
 pub const SYLLABLES: &str =
-    include_str!("../../../../app/src/main/assets/dictionaries/pinyin_syllables.txt");
+    include_str!("../../data/cjk/pinyin_syllables.txt");
 
 /// Longest real toneless syllable (`zhuang`).
 const MAX_SYLLABLE: usize = 6;
