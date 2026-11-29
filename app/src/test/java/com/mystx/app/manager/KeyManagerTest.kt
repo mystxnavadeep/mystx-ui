@@ -44,7 +44,7 @@ private class FakeCipher(override var available: Boolean = true) : KeyCipher {
 }
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
+@Config(sdk = [34])
 class KeyManagerTest {
     private lateinit var cipher: FakeCipher
     private lateinit var keyManager: KeyManager

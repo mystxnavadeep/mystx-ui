@@ -35,7 +35,7 @@ import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.AutoAwesome
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Check
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Close
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.ContentCopy
-import com.wasimaster.wmkeyboard.core.common.R as CommonR
+import com.wasimaster.wmkeyboard.common.R as CommonR
 import androidx.compose.material.icons.Icons
 
 @Composable

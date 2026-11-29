@@ -15,7 +15,7 @@ import org.robolectric.RobolectricTestRunner
  * (every call throws, so a parse test would pass vacuously).
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
+@Config(sdk = [34])
 class ApiClientUtilsTest {
 
     // --- isModelRefusal ---

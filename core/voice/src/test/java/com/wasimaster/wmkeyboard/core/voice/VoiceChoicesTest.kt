@@ -2,6 +2,7 @@ package com.wasimaster.wmkeyboard.core.voice
 
 import com.wasimaster.wmkeyboard.core.voice.executorch.EtCatalog
 import com.wasimaster.wmkeyboard.core.voice.executorch.EtEngine
+import com.wasimaster.wmkeyboard.core.voice.executorch.SherpaKind
 import com.wasimaster.wmkeyboard.core.voice.whisper.WhisperCatalog
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -62,10 +63,21 @@ class VoiceChoicesTest {
         for (model in EtCatalog.forEngine(EtEngine.SHERPA).filterNot { it.punctuation }) {
             val names = model.files.map { it.name }
             assertTrue(model.id, "silero_vad.onnx" in names && "tokens.txt" in names)
-            for (part in listOf("encoder", "decoder")) {
-                assertEquals(model.id + part, 1, names.count { it.startsWith(part) && it.endsWith(".onnx") })
+            when (model.sherpaKind) {
+                SherpaKind.STREAMING, SherpaKind.TRANSDUCER -> {
+                    for (part in listOf("encoder", "decoder")) {
+                        assertEquals(model.id + part, 1, names.count { it.startsWith(part) && it.endsWith(".onnx") })
+                    }
+                    assertEquals(model.id, if ("paraformer" in model.id) 0 else 1, names.count { it.startsWith("joiner") })
+                }
+                SherpaKind.MOONSHINE -> {
+                    assertEquals(model.id + "encoder", 1, names.count { it.startsWith("encoder") && it.endsWith(".ort") })
+                    assertEquals(model.id + "decoder", 1, names.count { it.startsWith("decoder") && it.endsWith(".ort") })
+                }
+                else -> {
+                    assertEquals(model.id + "model", 1, names.count { it.startsWith("model") && it.endsWith(".onnx") })
+                }
             }
-            assertEquals(model.id, if ("paraformer" in model.id) 0 else 1, names.count { it.startsWith("joiner") })
             assertTrue(model.id, model.files.all { it.sha256.length == 64 })
         }
     }
