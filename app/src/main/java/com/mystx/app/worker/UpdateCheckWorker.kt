@@ -12,6 +12,9 @@ import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.wasimaster.wmkeyboard.BuildConfig
 import com.wasimaster.wmkeyboard.R
+import com.wasimaster.wmkeyboard.core.netlog.NetLog
+import com.wasimaster.wmkeyboard.core.netlog.NetSource
+import com.wasimaster.wmkeyboard.core.netlog.track
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -96,34 +99,37 @@ class UpdateCheckWorker(
     }
 
     private fun fetchLatestRelease(): FetchResult {
-        val url = URL(GITHUB_API_URL)
-        val connection = url.openConnection() as HttpURLConnection
-        return try {
-            connection.requestMethod = "GET"
-            connection.instanceFollowRedirects = false
-            connection.setRequestProperty("Accept", "application/vnd.github+json")
-            connection.setRequestProperty("User-Agent", "Mystx-App")
-            connection.connectTimeout = 15_000
-            connection.readTimeout = 15_000
+        return NetLog.call(NetSource.UPDATES, "GET", GITHUB_API_URL, route = NetLog.pathOf(GITHUB_API_URL)).track { netCall ->
+            val url = URL(GITHUB_API_URL)
+            val connection = url.openConnection() as HttpURLConnection
+            try {
+                connection.requestMethod = "GET"
+                connection.instanceFollowRedirects = false
+                connection.setRequestProperty("Accept", "application/vnd.github+json")
+                connection.setRequestProperty("User-Agent", "Mystx-App")
+                connection.connectTimeout = 15_000
+                connection.readTimeout = 15_000
 
-            val code = connection.responseCode
-            if (code in 500..599) return FetchResult.Retry
-            if (code != 200) return FetchResult.Skip
+                val code = connection.responseCode
+                netCall.status = code
+                if (code in 500..599) return@track FetchResult.Retry
+                if (code != 200) return@track FetchResult.Skip
 
-            // Bounded read — avoids unbounded memory usage on unexpectedly large responses
-            val body = connection.inputStream.bufferedReader().use { reader ->
-                val sb = StringBuilder()
-                val buf = CharArray(8192)
-                var n: Int
-                while (reader.read(buf).also { n = it } != -1) {
-                    if (sb.length + n > MAX_RESPONSE_CHARS) return FetchResult.Skip
-                    sb.append(buf, 0, n)
+                // Bounded read — avoids unbounded memory usage on unexpectedly large responses
+                val body = netCall.countIn(connection.inputStream).bufferedReader().use { reader ->
+                    val sb = StringBuilder()
+                    val buf = CharArray(8192)
+                    var n: Int
+                    while (reader.read(buf).also { n = it } != -1) {
+                        if (sb.length + n > MAX_RESPONSE_CHARS) return@track FetchResult.Skip
+                        sb.append(buf, 0, n)
+                    }
+                    sb.toString()
                 }
-                sb.toString()
+                FetchResult.Success(JSONObject(body))
+            } finally {
+                connection.disconnect()
             }
-            FetchResult.Success(JSONObject(body))
-        } finally {
-            connection.disconnect()
         }
     }
 

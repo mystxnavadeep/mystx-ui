@@ -1,6 +1,9 @@
 package com.mystx.app.api
 
 import com.wasimaster.wmkeyboard.BuildConfig
+import com.wasimaster.wmkeyboard.core.netlog.NetLog
+import com.wasimaster.wmkeyboard.core.netlog.NetSource
+import com.wasimaster.wmkeyboard.core.netlog.track
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -19,42 +22,47 @@ object UpdateChecker {
         return withContext(Dispatchers.IO) {
             var connection: HttpURLConnection? = null
             try {
-                val url = URL("https://api.github.com/repos/mystxnavadeep/Mystx/releases/latest")
-                connection = (url.openConnection() as HttpURLConnection).apply {
-                    requestMethod = "GET"
-                    instanceFollowRedirects = false
-                    setRequestProperty("User-Agent", "Mystx-App")
-                    setRequestProperty("Accept", "application/vnd.github+json")
-                    connectTimeout = 5000
-                    readTimeout = 5000
-                }
+                val urlString = "https://api.github.com/repos/mystxnavadeep/Mystx/releases/latest"
+                NetLog.call(NetSource.UPDATES, "GET", urlString, route = NetLog.pathOf(urlString)).track { netCall ->
+                    val conn = (URL(urlString).openConnection() as HttpURLConnection).apply {
+                        requestMethod = "GET"
+                        instanceFollowRedirects = false
+                        setRequestProperty("User-Agent", "Mystx-App")
+                        setRequestProperty("Accept", "application/vnd.github+json")
+                        connectTimeout = 5000
+                        readTimeout = 5000
+                    }
+                    connection = conn
 
-                if (connection.responseCode == 200) {
-                    val responseBody = connection.inputStream.bufferedReader().use { reader ->
-                        val sb = StringBuilder()
-                        val buf = CharArray(8192)
-                        var n: Int
-                        while (reader.read(buf).also { n = it } != -1) {
-                            if (sb.length + n > MAX_RESPONSE_CHARS) return@withContext null
-                            sb.append(buf, 0, n)
+                    val code = conn.responseCode
+                    netCall.status = code
+                    if (code == 200) {
+                        val responseBody = netCall.countIn(conn.inputStream).bufferedReader().use { reader ->
+                            val sb = StringBuilder()
+                            val buf = CharArray(8192)
+                            var n: Int
+                            while (reader.read(buf).also { n = it } != -1) {
+                                if (sb.length + n > MAX_RESPONSE_CHARS) return@withContext null
+                                sb.append(buf, 0, n)
+                            }
+                            sb.toString()
                         }
-                        sb.toString()
-                    }
 
-                    val json = JSONObject(responseBody)
-                    val tagName = json.getString("tag_name")
-                    val htmlUrl = json.getString("html_url")
-                    val releaseNotes = json.optString("body", "")
+                        val json = JSONObject(responseBody)
+                        val tagName = json.getString("tag_name")
+                        val htmlUrl = json.getString("html_url")
+                        val releaseNotes = json.optString("body", "")
 
-                    if (!htmlUrl.startsWith(ALLOWED_RELEASE_URL_PREFIX)) {
-                        return@withContext null
-                    }
+                        if (!htmlUrl.startsWith(ALLOWED_RELEASE_URL_PREFIX)) {
+                            return@withContext null
+                        }
 
-                    val latestClean = tagName.removePrefix("v")
-                    val currentClean = currentVersionName.removePrefix("v")
+                        val latestClean = tagName.removePrefix("v")
+                        val currentClean = currentVersionName.removePrefix("v")
 
-                    if (isNewerVersion(latestClean, currentClean)) {
-                        return@withContext UpdateInfo(tagName, htmlUrl, releaseNotes)
+                        if (isNewerVersion(latestClean, currentClean)) {
+                            return@withContext UpdateInfo(tagName, htmlUrl, releaseNotes)
+                        }
                     }
                 }
             } catch (_: Exception) {

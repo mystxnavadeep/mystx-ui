@@ -8,10 +8,10 @@ class LanguageModelImportTest {
 
     @Test
     fun `the language a model is named after is the guess`() {
-        assertEquals("de", WMFileTypes.languageGuessFromName("de_context.wmlm"))
-        assertEquals("de", WMFileTypes.languageGuessFromName("DE-context.wmlm"))
-        assertEquals("bn_rom", WMFileTypes.languageGuessFromName("bn_rom_context.wmlm"))
-        assertEquals("bn_rom", WMFileTypes.languageGuessFromName("bn-rom.wmlm"))
+        assertEquals("hi", WMFileTypes.languageGuessFromName("hi_context.wmlm"))
+        assertEquals("hi", WMFileTypes.languageGuessFromName("HI-context.wmlm"))
+        assertEquals("ta", WMFileTypes.languageGuessFromName("ta_context.wmlm"))
+        assertEquals("te", WMFileTypes.languageGuessFromName("TE-model.wmlm"))
     }
 
     @Test

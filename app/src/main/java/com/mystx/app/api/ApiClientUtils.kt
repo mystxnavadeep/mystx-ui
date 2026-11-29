@@ -1,10 +1,14 @@
 package com.mystx.app.api
 
+import com.wasimaster.wmkeyboard.core.netlog.NetCall
+import com.wasimaster.wmkeyboard.core.netlog.NetLog
+import com.wasimaster.wmkeyboard.core.netlog.NetSource
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.net.ConnectException
 import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
+import java.net.URL
 import java.net.UnknownHostException
 import java.security.SecureRandom
 import java.text.SimpleDateFormat
@@ -118,6 +122,22 @@ internal object ApiClientUtils {
         } catch (_: Exception) {
             null
         }
+    }
+
+    fun openLoggedConnection(
+        url: String,
+        method: String = "GET",
+        source: NetSource = NetSource.AI,
+    ): Pair<HttpURLConnection, NetCall> {
+        val netCall = NetLog.call(source, method, url, route = NetLog.pathOf(url))
+        val connection = try {
+            URL(url).openConnection() as HttpURLConnection
+        } catch (t: Throwable) {
+            netCall.fail(t)
+            netCall.end()
+            throw t
+        }
+        return connection to netCall
     }
 
     fun readResponseBounded(connection: HttpURLConnection): String {

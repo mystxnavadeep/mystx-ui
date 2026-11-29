@@ -8869,7 +8869,6 @@
     <string name="search_kw_about">संस्करण, अपडेट, लाइसेंस, स्रोत कोड, गोपनीयता नीति, सहायता, समर्थन, बग रिपोर्ट, संपर्क</string>
     <string name="search_kw_about_app_language">इंटरफ़ेस अनुवाद अनुवादित लोकेल डिस्प्ले यूआई</string>
     <string name="search_kw_about_diagnostics">log logcat debug troubleshoot</string>
-    <string name="search_kw_about_follow">सोशल मीडिया x ट्विटर रेडिट इंस्टाग्राम टिकटॉक समाचार</string>
     <string name="search_kw_about_launcher_name">लॉन्चर लेबल रीनेम ड्रॉअर</string>
     <string name="search_kw_about_launcher_shown">आइकन लॉन्चर ड्रॉअर होम स्क्रीन छिपाएं</string>
     <string name="search_kw_about_licences">क्रेडिट एट्रिब्यूशन थर्ड पार्टी</string>
@@ -8879,7 +8878,6 @@
     <string name="search_kw_about_resources">मेमोरी रैम सीपीयू बैटरी प्रोसेस मॉनिटर टास्क मैनेजर अनलोड मॉडल</string>
     <string name="search_kw_about_source">गिटहब रिपॉजिटरी योगदान</string>
     <string name="search_kw_about_storage">कैश डिस्क स्पेस खाली करें</string>
-    <string name="search_kw_about_telegram">सामुदायिक चैट समूह सहायता समर्थन डिस्कॉर्ड फ़ोरम</string>
     <string name="search_kw_about_user_guide">सहायता दस्तावेज़ीकरण मैनुअल अक्सर पूछे जाने वाले प्रश्न ट्यूटोरियल</string>
     <string name="search_kw_accessibility">टॉकबैक, स्क्रीन रीडर, कंट्रास्ट, कलर ब्लाइंड, बड़ा टेक्स्ट, मोशन</string>
     <string name="search_kw_accessibility_color_vision">ड्यूटेरानोपिया प्रोटानोपिया ट्रिटानोपिया डाल्टोनिज्म</string>

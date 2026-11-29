@@ -30,17 +30,21 @@ import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Add
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Air
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.AlternateEmail
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Apps
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.AppShortcut
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.ArrowDownward
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.ArrowDropDown
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.ArrowUpward
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.AspectRatio
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.AudioFile
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.AutoAwesome
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Backup
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.AutoStories
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.BarChart
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.BatterySaver
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Blinds
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Bolt
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Bookmarks
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Brush
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.BugReport
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Calculate
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.CalendarMonth
@@ -62,6 +66,7 @@ import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.ContentPaste
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Crop
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.CurrencyExchange
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.DarkMode
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Dashboard
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Delete
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.DeleteSweep
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Description
@@ -101,10 +106,13 @@ import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.FormatShapes
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Forum
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Fullscreen
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Functions
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Gesture
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.GraphicEq
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.GridOn
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.GridView
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Group
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Handyman
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Height
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Highlight
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.HighlightAlt
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.History
@@ -123,8 +131,10 @@ import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.KeyboardDoubleArrow
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.KeyboardDoubleArrowRight
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.KeyboardDoubleArrowUp
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.KeyboardHide
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Label
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Language
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.LightMode
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Lightbulb
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Link
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.LocationOn
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Lock
@@ -133,6 +143,7 @@ import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Memory
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Menu
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Mic
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.MoreHoriz
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.MotionPhotosOff
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.MoreVert
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.MusicNote
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.NetworkCheck
@@ -170,6 +181,7 @@ import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Screenshot
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Search
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Security
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.SelectAll
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.SentimentSatisfied
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Settings
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Share
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Shield
@@ -178,6 +190,7 @@ import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.SkipNext
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.SkipPrevious
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.SmartButton
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Smartphone
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.SmartToy
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.SpaceBar
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Speed
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Spellcheck
@@ -187,11 +200,15 @@ import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Star
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.StarBorder
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.StarOutline
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Straighten
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Subtitles
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.SwapHoriz
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.SwapVert
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Swipe
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.TableRows
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Terminal
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.TextFields
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.TextFormat
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.TextIncrease
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Thermostat
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Timer
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.TimerOff
@@ -207,6 +224,7 @@ import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.VideoFile
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.Videocam
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.ViewAgenda
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.ViewCarousel
+import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.ViewDay
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.ViewHeadline
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.VisibilityOff
 import com.wasimaster.wmkeyboard.core.icons.symbols.outlined.VpnKey
@@ -252,6 +270,7 @@ object BuiltinIcons {
         "Air" to { Icons.Outlined.Air },
         "AlternateEmail" to { Icons.Outlined.AlternateEmail },
         "Apps" to { Icons.Outlined.Apps },
+        "AppShortcut" to { Icons.Outlined.AppShortcut },
         "ArrowBack" to { Icons.AutoMirrored.Outlined.ArrowBack },
         "ArrowDownward" to { Icons.Outlined.ArrowDownward },
         "ArrowDropDown" to { Icons.Outlined.ArrowDropDown },
@@ -262,12 +281,15 @@ object BuiltinIcons {
         "Assignment" to { Icons.AutoMirrored.Outlined.Assignment },
         "AudioFile" to { Icons.Outlined.AudioFile },
         "AutoAwesome" to { Icons.Outlined.AutoAwesome },
+        "Backup" to { Icons.Outlined.Backup },
         "AutoStories" to { Icons.Outlined.AutoStories },
         "Backspace" to { Icons.AutoMirrored.Outlined.Backspace },
         "BarChart" to { Icons.Outlined.BarChart },
         "BatterySaver" to { Icons.Outlined.BatterySaver },
         "Blinds" to { Icons.Outlined.Blinds },
         "Bolt" to { Icons.Outlined.Bolt },
+        "Bookmarks" to { Icons.Outlined.Bookmarks },
+        "Brush" to { Icons.Outlined.Brush },
         "BugReport" to { Icons.Outlined.BugReport },
         "Calculate" to { Icons.Outlined.Calculate },
         "CalendarMonth" to { Icons.Outlined.CalendarMonth },
@@ -290,6 +312,7 @@ object BuiltinIcons {
         "Crop" to { Icons.Outlined.Crop },
         "CurrencyExchange" to { Icons.Outlined.CurrencyExchange },
         "DarkMode" to { Icons.Outlined.DarkMode },
+        "Dashboard" to { Icons.Outlined.Dashboard },
         "Delete" to { Icons.Outlined.Delete },
         "DeleteSweep" to { Icons.Outlined.DeleteSweep },
         "Description" to { Icons.Outlined.Description },
@@ -331,11 +354,14 @@ object BuiltinIcons {
         "Forum" to { Icons.Outlined.Forum },
         "Fullscreen" to { Icons.Outlined.Fullscreen },
         "Functions" to { Icons.Outlined.Functions },
+        "Gesture" to { Icons.Outlined.Gesture },
         "GifBox" to { SymbolIcons.GifBox },
         "GraphicEq" to { Icons.Outlined.GraphicEq },
         "GridOn" to { Icons.Outlined.GridOn },
         "GridView" to { Icons.Outlined.GridView },
         "Group" to { Icons.Outlined.Group },
+        "Handyman" to { Icons.Outlined.Handyman },
+        "Height" to { Icons.Outlined.Height },
         "HelpOutline" to { Icons.AutoMirrored.Outlined.HelpOutline },
         "Highlight" to { Icons.Outlined.Highlight },
         "HighlightAlt" to { Icons.Outlined.HighlightAlt },
@@ -360,9 +386,11 @@ object BuiltinIcons {
         "KeyboardHide" to { Icons.Outlined.KeyboardHide },
         "KeyboardReturn" to { Icons.AutoMirrored.Outlined.KeyboardReturn },
         "KeyboardTab" to { Icons.AutoMirrored.Outlined.KeyboardTab },
+        "Label" to { Icons.Outlined.Label },
         "Language" to { Icons.Outlined.Language },
         "LastPage" to { Icons.AutoMirrored.Outlined.LastPage },
         "LightMode" to { Icons.Outlined.LightMode },
+        "Lightbulb" to { Icons.Outlined.Lightbulb },
         "Link" to { Icons.Outlined.Link },
         "LocationOn" to { Icons.Outlined.LocationOn },
         "Lock" to { Icons.Outlined.Lock },
@@ -373,6 +401,7 @@ object BuiltinIcons {
         "Mic" to { Icons.Outlined.Mic },
         "MobileHandLeft" to { SymbolIcons.MobileHandLeft },
         "MoreHoriz" to { Icons.Outlined.MoreHoriz },
+        "MotionPhotosOff" to { Icons.Outlined.MotionPhotosOff },
         "MoreVert" to { Icons.Outlined.MoreVert },
         "MusicNote" to { Icons.Outlined.MusicNote },
         "NetworkCheck" to { Icons.Outlined.NetworkCheck },
@@ -414,6 +443,7 @@ object BuiltinIcons {
         "Security" to { Icons.Outlined.Security },
         "SelectAll" to { Icons.Outlined.SelectAll },
         "Send" to { Icons.AutoMirrored.Outlined.Send },
+        "SentimentSatisfied" to { Icons.Outlined.SentimentSatisfied },
         "Settings" to { Icons.Outlined.Settings },
         "Share" to { Icons.Outlined.Share },
         "Shield" to { Icons.Outlined.Shield },
@@ -422,6 +452,7 @@ object BuiltinIcons {
         "SkipPrevious" to { Icons.Outlined.SkipPrevious },
         "SmartButton" to { Icons.Outlined.SmartButton },
         "Smartphone" to { Icons.Outlined.Smartphone },
+        "SmartToy" to { Icons.Outlined.SmartToy },
         "SpaceBar" to { Icons.Outlined.SpaceBar },
         "Speed" to { Icons.Outlined.Speed },
         "Spellcheck" to { Icons.Outlined.Spellcheck },
@@ -434,11 +465,15 @@ object BuiltinIcons {
         "StickerAdd" to { SymbolIcons.StickerAdd },
         "StickyNote2" to { Icons.AutoMirrored.Outlined.StickyNote2 },
         "Straighten" to { Icons.Outlined.Straighten },
+        "Subtitles" to { Icons.Outlined.Subtitles },
         "SwapHoriz" to { Icons.Outlined.SwapHoriz },
         "SwapVert" to { Icons.Outlined.SwapVert },
+        "Swipe" to { Icons.Outlined.Swipe },
+        "TableRows" to { Icons.Outlined.TableRows },
         "Terminal" to { Icons.Outlined.Terminal },
         "TextFields" to { Icons.Outlined.TextFields },
         "TextFormat" to { Icons.Outlined.TextFormat },
+        "TextIncrease" to { Icons.Outlined.TextIncrease },
         "TextSnippet" to { Icons.AutoMirrored.Outlined.TextSnippet },
         "Thermostat" to { Icons.Outlined.Thermostat },
         "Timer" to { Icons.Outlined.Timer },
@@ -458,6 +493,7 @@ object BuiltinIcons {
         "VideoFile" to { Icons.Outlined.VideoFile },
         "ViewAgenda" to { Icons.Outlined.ViewAgenda },
         "ViewCarousel" to { Icons.Outlined.ViewCarousel },
+        "ViewDay" to { Icons.Outlined.ViewDay },
         "ViewHeadline" to { Icons.Outlined.ViewHeadline },
         "VisibilityOff" to { Icons.Outlined.VisibilityOff },
         "VolumeOff" to { Icons.AutoMirrored.Outlined.VolumeOff },

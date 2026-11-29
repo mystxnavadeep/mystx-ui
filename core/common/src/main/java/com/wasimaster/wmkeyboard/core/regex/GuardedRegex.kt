@@ -44,6 +44,9 @@ object GuardedRegex {
     /** Characters that quantify whatever came before them. */
     private const val QUANTIFIERS = "?*+{"
 
+    /** Quantifiers that can repeat a group more than once (`*`, `+`, `{m,n}`). */
+    private const val REPEATERS = "*+{"
+
     /** Checks [pattern] (trimmed) against every guard, compiling it to be sure. */
     fun check(pattern: String, maxLength: Int): Error? {
         val source = pattern.trim()
@@ -107,7 +110,8 @@ object GuardedRegex {
         for (close in source.indices) {
             if (source[close] != ')' || isEscaped(source, close)) continue
             val quantifier = source.getOrNull(close + 1) ?: continue
-            if (quantifier !in QUANTIFIERS) continue
+            // An optional group `(...)?` executes at most once and cannot cause ReDoS backtracking.
+            if (quantifier !in REPEATERS) continue
             val open = matchingOpen(source, close) ?: continue
             if (bodyIsQuantified(source, open + 1, close)) return true
         }

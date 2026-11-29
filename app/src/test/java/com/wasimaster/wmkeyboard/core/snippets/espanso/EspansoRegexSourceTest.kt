@@ -54,7 +54,7 @@ class EspansoRegexSourceTest {
                 if (file.extension != "kt") continue
                 // Only the triple-quoted form, which is how every pattern here
                 // is written; a quoted one would need its own unescaping.
-                for (m in Regex("""Regex\("""" + "\"\"" + """([\s\S]*?)"""" + "\"\"" + """\)""")
+                for (m in Regex("""Regex\("""" + "\"\"" + """([\s\S]*?)"""" + "\"\"" + """(?:\s*,[^)]*)?\)""")
                     .findAll(file.readText())) {
                     out += file.name to m.groupValues[1]
                 }

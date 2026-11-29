@@ -6,6 +6,7 @@ import com.mystx.app.model.GroqModels
 import com.mystx.app.model.ModelInfo
 import com.mystx.app.model.ProviderType
 import com.mystx.app.provider.GroqConfig
+import com.wasimaster.wmkeyboard.core.netlog.NetCall
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -13,7 +14,6 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.net.HttpURLConnection
-import java.net.URL
 
 /**
  * Discovers available models for Groq via `https://api.groq.com/openai/v1/models`.
@@ -36,12 +36,15 @@ class GroqModelDiscovery : ProviderModelDiscovery {
             }
 
             var connection: HttpURLConnection? = null
+            var netCall: NetCall? = null
             val completionHandle = currentCoroutineContext()[Job]?.invokeOnCompletion { cause ->
                 if (cause is CancellationException) connection?.disconnect()
             }
             try {
                 val url = "${GroqConfig.ENDPOINT}/models"
-                connection = URL(url).openConnection() as HttpURLConnection
+                val opened = ApiClientUtils.openLoggedConnection(url, method = "GET")
+                connection = opened.first
+                netCall = opened.second
                 connection.instanceFollowRedirects = false
                 connection.requestMethod = "GET"
                 connection.setRequestProperty("Authorization", "Bearer $key")
@@ -49,6 +52,7 @@ class GroqModelDiscovery : ProviderModelDiscovery {
                 connection.readTimeout = 15_000
 
                 val responseCode = connection.responseCode
+                netCall.status = responseCode
                 if (responseCode in 200..299) {
                     val body = ApiClientUtils.readResponseBounded(connection)
                     val models = parseGroqModels(body)
@@ -63,11 +67,14 @@ class GroqModelDiscovery : ProviderModelDiscovery {
                     Result.failure(Exception(detail))
                 }
             } catch (e: CancellationException) {
+                netCall?.fail(e)
                 throw e
             } catch (e: Exception) {
+                netCall?.fail(e)
                 val safeMsg = ApiClientUtils.redactSecrets(e.message ?: "Model discovery failed", key)
                 Result.failure(Exception(safeMsg))
             } finally {
+                netCall?.end()
                 completionHandle?.dispose()
                 connection?.disconnect()
             }

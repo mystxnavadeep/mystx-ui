@@ -8858,7 +8858,6 @@
     <string name="search_kw_about">பதிப்பு, புதுப்பிப்பு, உரிமம், மூலக் குறியீடு, தனியுரிமைக் கொள்கை, உதவி, ஆதரவு, பிழை அறிக்கை, தொடர்பு</string>
     <string name="search_kw_about_app_language">இடைமுக மொழிபெயர்ப்பு மொழிபெயர்க்கப்பட்ட உள்ளூர் காட்சி பயனர் இடைமுகம்</string>
     <string name="search_kw_about_diagnostics">பதிவு லாக் கேட் பிழைத்திருத்தம் சரிசெய்தல்</string>
-    <string name="search_kw_about_follow">சமூக ஊடகம் x ட்விட்டர் ரெடிட் இன்ஸ்டாகிராம் டிக்டாக் செய்திகள்</string>
     <string name="search_kw_about_launcher_name">லாஞ்சர் லேபிள் ரீநேம் டிராயர்</string>
     <string name="search_kw_about_launcher_shown">முகப்புத் திரை லான்ச்சர் டிராயர் ஐகானை மறைக்கவும்</string>
     <string name="search_kw_about_licences">கிரெடிட்கள் பண்புக்கூறு மூன்றாம் தரப்பு</string>
@@ -8868,7 +8867,6 @@
     <string name="search_kw_about_resources">நினைவகம் ராம் சிபியூ பேட்டரி செயல்முறை மானிட்டர் பணி மேலாளர் ஏற்றுதல் நீக்கு மாதிரி</string>
     <string name="search_kw_about_source">கிட்ஹப் களஞ்சியம் பங்களிப்பு</string>
     <string name="search_kw_about_storage">கேச் வட்டு இடம் காலியாக்கு</string>
-    <string name="search_kw_about_telegram">சமூக அரட்டை குழு உதவி ஆதரவு டிஸ்கார்ட் மன்றம்</string>
     <string name="search_kw_about_user_guide">உதவி ஆவணங்கள் கையேடு அடிக்கடி கேட்கப்படும் கேள்விகள் பயிற்சி</string>
     <string name="search_kw_accessibility">டாக்-பேக், திரை வாசிப்பான், மாறுபாடு, நிறக்குருடு, பெரிய உரை, இயக்கம்</string>
     <string name="search_kw_accessibility_color_vision">டியூட்டரானோபியா புரோட்டானோபியா ட்ரைட்டானோபியா டால்டோனிசம்</string>

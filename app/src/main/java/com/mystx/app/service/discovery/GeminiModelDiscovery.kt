@@ -5,6 +5,7 @@ import com.mystx.app.api.optStringOrNull
 import com.mystx.app.model.GeminiModels
 import com.mystx.app.model.ModelInfo
 import com.mystx.app.model.ProviderType
+import com.wasimaster.wmkeyboard.core.netlog.NetCall
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -13,7 +14,6 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.net.HttpURLConnection
-import java.net.URL
 import java.net.URLEncoder
 
 /**
@@ -49,6 +49,7 @@ class GeminiModelDiscovery : ProviderModelDiscovery {
                 for (page in 0 until MAX_PAGES) {
                     currentCoroutineContext().ensureActive()
                     var connection: HttpURLConnection? = null
+                    var netCall: NetCall? = null
                     val completionHandle = currentCoroutineContext()[Job]?.invokeOnCompletion { cause ->
                         if (cause is CancellationException) connection?.disconnect()
                     }
@@ -59,16 +60,20 @@ class GeminiModelDiscovery : ProviderModelDiscovery {
                         } else {
                             "$baseUrl&pageToken=${URLEncoder.encode(pageToken, "UTF-8")}"
                         }
-                        connection = URL(url).openConnection() as HttpURLConnection
-                        connection.instanceFollowRedirects = false
-                        connection.requestMethod = "GET"
-                        connection.setRequestProperty("x-goog-api-key", key)
-                        connection.connectTimeout = 15_000
-                        connection.readTimeout = 15_000
+                        val opened = ApiClientUtils.openLoggedConnection(url, method = "GET")
+                        val conn = opened.first
+                        connection = conn
+                        netCall = opened.second
+                        conn.instanceFollowRedirects = false
+                        conn.requestMethod = "GET"
+                        conn.setRequestProperty("x-goog-api-key", key)
+                        conn.connectTimeout = 15_000
+                        conn.readTimeout = 15_000
 
-                        val responseCode = connection.responseCode
+                        val responseCode = conn.responseCode
+                        netCall.status = responseCode
                         if (responseCode in 200..299) {
-                            val body = ApiClientUtils.readResponseBounded(connection)
+                            val body = ApiClientUtils.readResponseBounded(conn)
                             for (m in parseGeminiModels(body)) {
                                 if (seenIds.add(m.id)) {
                                     allModels.add(m)
@@ -83,7 +88,7 @@ class GeminiModelDiscovery : ProviderModelDiscovery {
                             pageToken = nextToken
                         } else {
                             if (allModels.isNotEmpty()) break
-                            val errorBody = ApiClientUtils.readErrorBody(connection)
+                            val errorBody = ApiClientUtils.readErrorBody(conn)
                             val apiMessage = ApiClientUtils.redactSecrets(
                                 ApiClientUtils.extractApiErrorMessage(errorBody),
                                 key
@@ -91,7 +96,11 @@ class GeminiModelDiscovery : ProviderModelDiscovery {
                             val detail = if (apiMessage.isNotBlank()) apiMessage else "Error $responseCode"
                             return@withContext Result.failure(Exception(detail))
                         }
+                    } catch (e: Exception) {
+                        netCall?.fail(e)
+                        throw e
                     } finally {
+                        netCall?.end()
                         completionHandle?.dispose()
                         connection?.disconnect()
                     }

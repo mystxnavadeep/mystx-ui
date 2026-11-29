@@ -211,7 +211,7 @@ class PluginFileTest {
     fun `an unknown permission is refused at import`() {
         val bytes = rawArchive(
             PluginFile.MANIFEST to
-                PluginManifestCodec.encode(manifest(permissions = listOf("clipboard.read")))
+                PluginManifestCodec.encode(manifest(permissions = listOf("clipboard.delete")))
                     .toByteArray(),
             "main.py" to "x = 1".toByteArray(),
         )

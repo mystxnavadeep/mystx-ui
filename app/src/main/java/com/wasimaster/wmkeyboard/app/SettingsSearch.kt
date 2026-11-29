@@ -3118,46 +3118,8 @@ private fun SearchStrings.otherRows(): List<SettingsSearchEntry> {
         // out: on most devices a result would land on a screen without it.
         permission(R.string.privacy_permissions_mic_title, R.string.privacy_permissions_mic_subtitle),
         permission(R.string.privacy_permissions_camera_title, R.string.privacy_permissions_camera_subtitle),
-        permission(R.string.privacy_permissions_contacts_title, R.string.privacy_permissions_contacts_subtitle),
         permission(R.string.privacy_permissions_calendar_title, R.string.privacy_permissions_calendar_subtitle),
         permission(R.string.privacy_permissions_calendar_write_title, R.string.privacy_permissions_calendar_write_subtitle),
-        permission(R.string.privacy_permissions_images_title, R.string.privacy_permissions_images_subtitle)
-            .takeIf { ChannelFeatures.SCREENSHOT_CLIPS },
-        permission(
-            R.string.privacy_permissions_notifications_title,
-            R.string.privacy_permissions_notifications_subtitle,
-        ),
-        permission(R.string.privacy_permissions_usage_title, R.string.privacy_permissions_usage_subtitle),
-        permission(R.string.privacy_permissions_overlay_title, R.string.privacy_permissions_overlay_subtitle),
-        permission(
-            R.string.privacy_permissions_accessibility_title,
-            R.string.privacy_permissions_accessibility_subtitle,
-        ).takeIf { ChannelFeatures.GESTURE_PASSTHROUGH },
-        permission(
-            R.string.privacy_permissions_screen_content_title,
-            R.string.privacy_permissions_screen_content_subtitle,
-        ).takeIf { ChannelFeatures.SCREEN_CONTEXT },
-        permission(
-            R.string.privacy_permissions_system_buttons_title,
-            R.string.privacy_permissions_system_buttons_subtitle,
-        ).takeIf { ChannelFeatures.SYSTEM_BUTTONS },
-        permission(
-            R.string.privacy_permissions_do_not_disturb_title,
-            R.string.privacy_permissions_do_not_disturb_subtitle,
-        ),
-        permission(
-            R.string.privacy_permissions_split_screen_title,
-            R.string.privacy_permissions_split_screen_subtitle,
-        ).takeIf { ChannelFeatures.SPLIT_SCREEN_HELPER && AppLaunchModes.splitHelperApplies },
-        // Only the channel that installs its own updates asks for this one.
-        if (UpdateChannel.GITHUB) {
-            permission(
-                R.string.privacy_permissions_install_updates_title,
-                R.string.privacy_permissions_install_updates_subtitle,
-            )
-        } else {
-            null
-        },
         permission(R.string.privacy_permissions_internet_title, R.string.privacy_permissions_internet_subtitle),
         permission(R.string.privacy_permissions_vibrate_title, R.string.privacy_permissions_vibrate_subtitle),
         permission(R.string.privacy_permissions_biometric_title, R.string.privacy_permissions_biometric_subtitle),
@@ -3295,8 +3257,6 @@ private fun SearchStrings.otherRows(): List<SettingsSearchEntry> {
         about(R.string.feedback_shake_title, R.string.feedback_shake_subtitle),
         about(R.string.feedback_screenshot_title, R.string.feedback_screenshot_subtitle),
         about(R.string.feedback_telegram_route_title),
-        about(R.string.about_telegram_title, R.string.about_telegram_subtitle),
-        about(R.string.about_follow_title, R.string.about_follow_subtitle),
         about(R.string.settings_depth_title, R.string.settings_depth_subtitle),
         about(R.string.settings_hidden_rows_title, R.string.settings_hidden_rows_subtitle),
         about(R.string.settings_switched_off_rows_title, R.string.settings_switched_off_rows_subtitle),

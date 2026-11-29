@@ -137,6 +137,9 @@ class SettingsSearchIndexTest {
         // what the row decides instead.
         "models_whisper_npu_subtitle",
         "semantic_npu_subtitle",
+        // The Supporters screen route stays reachable via search even after
+        // the inline row on About is hidden.
+        "about_supporters_subtitle",
     )
 
     private fun isIndexOwned(key: String) = key in indexOwnedKeys || key.startsWith("search_")

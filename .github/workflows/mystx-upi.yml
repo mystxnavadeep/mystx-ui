@@ -149,7 +149,9 @@ jobs:
 
       - name: Run detektDebug, licensee & checkDexMethodsEnFast
         run: |
-          ./gradlew :app:detektDebug :app:licenseeAndroidIntlRelease :app:checkDexMethodsEnFast --stacktrace
+          ./gradlew :app:detektDebug --no-parallel --stacktrace
+          ./gradlew :app:licenseeAndroidIntlRelease --no-parallel --stacktrace
+          ./gradlew :app:checkDexMethodsEnFast --no-parallel --stacktrace
 
       - name: Run lintIntlDebug and enforce zero errors on Mystx/PdfViewer/manifests
         run: |

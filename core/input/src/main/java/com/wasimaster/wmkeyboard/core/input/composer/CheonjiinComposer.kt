@@ -32,8 +32,14 @@ object CheonjiinComposer : Composer {
 
     override val spaceEndsMultitap: Boolean get() = true
 
-    override fun composeBuffer(buffer: String): String =
-        HangulComposer.composeBuffer(foldStrokes(buffer))
+    /** Keeps a lone unfinished dot from being read as an Old Hangul arae-a vowel by [HangulComposer]. */
+    private const val DOT_HOLD = '\uE001'
+
+    override fun composeBuffer(buffer: String): String {
+        val folded = foldStrokes(buffer)
+        if (DOT !in folded) return HangulComposer.composeBuffer(folded)
+        return HangulComposer.composeBuffer(folded.replace(DOT, DOT_HOLD)).replace(DOT_HOLD, DOT)
+    }
 
     /** ㅣ, the vertical stroke. Also the vowel ㅣ on its own. */
     const val I = 'ㅣ'

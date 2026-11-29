@@ -609,13 +609,15 @@
             android:enabled="false"
             android:exported="false"
             android:label="@string/app_name"
-            android:targetActivity="com.wasimaster.wmkeyboard.app.MainActivity" />
+            android:targetActivity="com.wasimaster.wmkeyboard.app.MainActivity">
+        </activity-alias>
         <activity-alias
             android:name="com.wasimaster.wmkeyboard.app.LauncherShortName"
             android:enabled="false"
             android:exported="false"
             android:label="@string/app_name_short"
-            android:targetActivity="com.wasimaster.wmkeyboard.app.MainActivity" />
+            android:targetActivity="com.wasimaster.wmkeyboard.app.MainActivity">
+        </activity-alias>
 
         <!--
              The same settings app again, for a television's own launcher
@@ -2017,6 +2019,19 @@
             android:icon="@mipmap/ic_tool_app_wm_chroma"
             android:label="@string/ime_tool_wm_chroma"
             android:roundIcon="@mipmap/ic_tool_app_wm_chroma"
+            android:targetActivity="com.wasimaster.wmkeyboard.app.ToolShortcutActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.wasimaster.wmkeyboard.tool.REMOTE"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_tool_app_remote"
+            android:label="@string/ime_tool_remote"
+            android:roundIcon="@mipmap/ic_tool_app_remote"
             android:targetActivity="com.wasimaster.wmkeyboard.app.ToolShortcutActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

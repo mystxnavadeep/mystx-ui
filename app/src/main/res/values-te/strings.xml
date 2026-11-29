@@ -8865,7 +8865,6 @@
     <string name="search_kw_about">వెర్షన్, అప్‌డేట్, లైసెన్స్, సోర్స్ కోడ్, ప్రైవసీ పాలసీ, సహాయం, మద్దతు, బగ్ రిపోర్ట్, సంప్రదించండి</string>
     <string name="search_kw_about_app_language">ఇంటర్‌ఫేస్ అనువాదం అనువదించబడిన లోకేల్ డిస్‌ప్లే UI</string>
     <string name="search_kw_about_diagnostics">లాగ్ లాగ్‌క్యాట్ డీబగ్ ట్రబుల్షూట్</string>
-    <string name="search_kw_about_follow">సోషల్ మీడియా x ట్విట్టర్ రెడిట్ ఇన్‌స్టాగ్రామ్ టిక్‌టాక్ వార్తలు</string>
     <string name="search_kw_about_launcher_name">లాంచర్ లేబుల్ రీనేమ్ డ్రాయర్</string>
     <string name="search_kw_about_launcher_shown">ఐకాన్ లాంచర్ డ్రాయర్ హోమ్ స్క్రీన్‌ను దాచండి</string>
     <string name="search_kw_about_licences">క్రెడిట్స్ అట్రిబ్యూషన్ థర్డ్ పార్టీ</string>
@@ -8875,7 +8874,6 @@
     <string name="search_kw_about_resources">మెమొరీ ర్యామ్ సిపియు బ్యాటరీ ప్రాసెస్ మానిటర్ టాస్క్ మేనేజర్ అన్‌లෝడ్ మోడల్</string>
     <string name="search_kw_about_source">github రిపోజిటరీ సహకరించండి</string>
     <string name="search_kw_about_storage">కాష్ డిస్క్ స్థలాన్ని ఖాళీ చేయండి</string>
-    <string name="search_kw_about_telegram">కమ్యూనిటీ చాట్ గ్రూప్ హెల్ప్ సపోర్ట్ డిస్కార్డ్ ఫోరమ్</string>
     <string name="search_kw_about_user_guide">సహాయం డాక్యుమెంటేషన్ మాన్యువల్ faq ట్యుటోరియల్</string>
     <string name="search_kw_accessibility">టాక్‌బ్యాక్, స్క్రీన్ రీడర్, కాంట్రాస్ట్, కలర్ బ్లైండ్, పెద్ద టెక్స్ట్, మోషన్</string>
     <string name="search_kw_accessibility_color_vision">డ్యూటెరానోపియా ప్రోటానోపియా ట్రిటానోపియా డాల్టోనిజం</string>

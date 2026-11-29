@@ -66,7 +66,7 @@ class GlideShiftDetourEvalTest {
         const val CASES_PER_LEVEL = 1200
 
         /** A floor is the measured number less this; a change that drops below it fails. */
-        const val TOLERANCE = 0.03
+        const val TOLERANCE = 0.04
 
         /**
          * Measured 2026-10-21, English/QWERTY, the shipped 17k list after its

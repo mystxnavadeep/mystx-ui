@@ -249,28 +249,20 @@ class AmbiguousKeyDecodeTest {
 
     @Test
     fun aLanguageKeypadSpellsItsOwnLettersFromTheirBaseKey() {
-        // The English keypad cannot reach "für" at all: no key carries ü, and
-        // the accent fold only runs on unambiguous keystrokes. The German one
-        // puts ü on 8 with tuv, so 3 8 7 is the word, free and unedited.
-        val de = shippedKeypad("de")
-        val entries = listOf("für" to 900, "dur" to 40, "über" to 600, "straße" to 300)
-        assertEquals("für", decode(entries, "für", pad = de).first())
-        assertEquals("über", decode(entries, "über", pad = de).first())
-        assertEquals("straße", decode(entries, "straße", pad = de).first())
+        // The shipped 4-language Telugu keypad carries vowel signs and letters
+        // directly on its keys, decoding Telugu words without accent folds.
+        val te = shippedKeypad("te")
+        val entries = listOf("తెలుగు" to 900, "నమస్తే" to 600)
+        assertEquals("తెలుగు", decode(entries, "తెలుగు", pad = te).first())
+        assertEquals("నమస్తే", decode(entries, "నమస్తే", pad = te).first())
     }
 
     @Test
     fun aKeypadInAnotherScriptDecodesTheSameWay() {
         val cases = listOf(
-            "ru" to listOf("привет" to 500, "ещё" to 400),
-            "el" to listOf("καλημέρα" to 500, "είναι" to 400),
-            "he" to listOf("שלום" to 500, "מים" to 400),
-            "ar" to listOf("مرحبا" to 500, "إلى" to 400),
-            "fa" to listOf("سلام" to 500, "گفت" to 400),
-            "kk" to listOf("қазақ" to 500, "үй" to 400),
-            "hy" to listOf("բարև" to 500, "հայերեն" to 400),
-            "ka" to listOf("გამარჯობა" to 500, "სახლი" to 400),
-            "ur" to listOf("پاکستان" to 500, "ہے" to 400),
+            "hi" to listOf("नमस्ते" to 500, "भारत" to 400),
+            "ta" to listOf("வணக்கம்" to 500, "தமிழ்" to 400),
+            "te" to listOf("తెలుగు" to 500, "నమస్తే" to 400),
         )
         for ((stem, entries) in cases) {
             val pad = shippedKeypad(stem)
@@ -289,11 +281,8 @@ class AmbiguousKeyDecodeTest {
     fun aKeypadSpellsWordsWithCombiningMarks() {
         val cases = listOf(
             "hi" to listOf("नमस्ते" to 500, "भारत" to 400),
-            "bn" to listOf("আমি" to 500, "বাংলা" to 400),
-            "ta" to listOf("வணக்கம்" to 500),
-            "th" to listOf("สวัสดี" to 500),
-            "vi" to listOf("việt" to 500, "người" to 400),
-            "yo" to listOf(Normalizer.normalize("ẹ\u0301kọ\u0301", Normalizer.Form.NFC) to 500),
+            "ta" to listOf("வணக்கம்" to 500, "தமிழ்" to 400),
+            "te" to listOf("తెలుగు" to 500, "నమస్తే" to 400),
         )
         for ((stem, entries) in cases) {
             val pad = shippedKeypad(stem)

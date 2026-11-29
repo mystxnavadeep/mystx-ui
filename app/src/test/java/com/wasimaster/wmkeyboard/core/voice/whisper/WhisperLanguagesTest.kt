@@ -66,7 +66,7 @@ class WhisperLanguagesTest {
         assertEquals("Telugu", WhisperLanguages.label("te"))
         assertEquals("German", WhisperLanguages.label("de"))
         // Untranslated/unregistered codes fall back to Whisper's own table.
-        assertEquals("Bengali", WhisperLanguages.label("bn"))
+        assertEquals("Bangla", WhisperLanguages.label("bn"))
         assertEquals("Bosnian", WhisperLanguages.label("bs"))
         assertEquals(listOf("English", "German", "Hindi"), WhisperLanguages.labels(listOf("hi", "de", "en")))
     }

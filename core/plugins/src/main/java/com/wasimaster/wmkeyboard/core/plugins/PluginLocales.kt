@@ -102,7 +102,8 @@ object PluginLocales {
 
     /** The languages the user reads, in order: the app's own choice first, as Android reports it. */
     fun preferred(): List<Locale> {
-        val list = android.os.LocaleList.getAdjustedDefault()
+        val list = runCatching { android.os.LocaleList.getAdjustedDefault() }.getOrNull()
+            ?: return listOf(Locale.getDefault())
         return (0 until list.size()).map { list[it] }
     }
 }

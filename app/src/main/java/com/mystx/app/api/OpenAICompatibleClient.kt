@@ -1,6 +1,7 @@
 package com.mystx.app.api
 
 import com.mystx.app.provider.EndpointValidator
+import com.wasimaster.wmkeyboard.core.netlog.NetCall
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -14,7 +15,6 @@ import java.io.InputStreamReader
 import java.net.ConnectException
 import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
-import java.net.URL
 import java.net.UnknownHostException
 
 class OpenAICompatibleClient {
@@ -44,31 +44,35 @@ class OpenAICompatibleClient {
             return@withContext Result.failure(it)
         }
         var connection: HttpURLConnection? = null
+        var netCall: NetCall? = null
         val completionHandle = currentCoroutineContext()[Job]?.invokeOnCompletion { cause ->
             if (cause is CancellationException) connection?.disconnect()
         }
         try {
             val baseUrl = endpoint.trimEnd('/')
-            connection = URL("$baseUrl/models")
-                .openConnection() as HttpURLConnection
-            connection.instanceFollowRedirects = false
-            connection.requestMethod = "GET"
+            val opened = ApiClientUtils.openLoggedConnection("$baseUrl/models", method = "GET")
+            val conn = opened.first
+            connection = conn
+            netCall = opened.second
+            conn.instanceFollowRedirects = false
+            conn.requestMethod = "GET"
             if (cleanKey.isNotBlank()) {
-                connection.setRequestProperty("Authorization", "Bearer $cleanKey")
-                if (baseUrl.contains("sarvam.ai", ignoreCase = true)) connection.setRequestProperty("api-subscription-key", cleanKey)
+                conn.setRequestProperty("Authorization", "Bearer $cleanKey")
+                if (baseUrl.contains("sarvam.ai", ignoreCase = true)) conn.setRequestProperty("api-subscription-key", cleanKey)
             }
-            connection.connectTimeout = 15_000
-            connection.readTimeout = 15_000
+            conn.connectTimeout = 15_000
+            conn.readTimeout = 15_000
 
-            val responseCode = connection.responseCode
+            val responseCode = conn.responseCode
+            netCall.status = responseCode
             if (responseCode in 200..299) {
-                connection.inputStream?.use { stream ->
+                conn.inputStream?.use { stream ->
                     val buf = ByteArray(1024)
                     while (stream.read(buf) != -1) { /* drain */ }
                 }
                 Result.success("Valid")
             } else {
-                val errorBody = ApiClientUtils.readErrorBody(connection)
+                val errorBody = ApiClientUtils.readErrorBody(conn)
                 val apiMessage = ApiClientUtils.redactSecrets(
                     ApiClientUtils.extractApiErrorMessage(errorBody),
                     cleanKey
@@ -105,11 +109,14 @@ class OpenAICompatibleClient {
                 }
             }
         } catch (e: CancellationException) {
+            netCall?.fail(e)
             throw e
         } catch (e: Exception) {
+            netCall?.fail(e)
             val safeMsg = ApiClientUtils.redactSecrets(e.message ?: "Unexpected error", cleanKey)
             Result.failure(Exception(safeMsg))
         } finally {
+            netCall?.end()
             completionHandle?.dispose()
             connection?.disconnect()
         }
@@ -121,32 +128,40 @@ class OpenAICompatibleClient {
      */
     private suspend fun probeModels(url: String, cleanKey: String): Boolean {
         var probe: HttpURLConnection? = null
+        var netCall: NetCall? = null
         val completionHandle = currentCoroutineContext()[Job]?.invokeOnCompletion { cause ->
             if (cause is CancellationException) probe?.disconnect()
         }
         return try {
-            probe = URL(url).openConnection() as HttpURLConnection
-            probe.instanceFollowRedirects = false
-            probe.requestMethod = "GET"
+            val opened = ApiClientUtils.openLoggedConnection(url, method = "GET")
+            val conn = opened.first
+            probe = conn
+            netCall = opened.second
+            conn.instanceFollowRedirects = false
+            conn.requestMethod = "GET"
             if (cleanKey.isNotBlank()) {
-                probe.setRequestProperty("Authorization", "Bearer $cleanKey")
-                if (url.contains("sarvam.ai", ignoreCase = true)) probe.setRequestProperty("api-subscription-key", cleanKey)
+                conn.setRequestProperty("Authorization", "Bearer $cleanKey")
+                if (url.contains("sarvam.ai", ignoreCase = true)) conn.setRequestProperty("api-subscription-key", cleanKey)
             }
-            probe.connectTimeout = 15_000
-            probe.readTimeout = 15_000
-            val code = probe.responseCode
+            conn.connectTimeout = 15_000
+            conn.readTimeout = 15_000
+            val code = conn.responseCode
+            netCall.status = code
             if (code in 200..299) {
-                probe.inputStream?.use { stream ->
+                conn.inputStream?.use { stream ->
                     val buf = ByteArray(1024)
                     while (stream.read(buf) != -1) { /* drain */ }
                 }
             }
             code in 200..299
         } catch (e: CancellationException) {
+            netCall?.fail(e)
             throw e
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            netCall?.fail(e)
             false
         } finally {
+            netCall?.end()
             completionHandle?.dispose()
             probe?.disconnect()
         }
@@ -233,26 +248,36 @@ class OpenAICompatibleClient {
     /** GETs [url], returning the status code and the (bounded) body on either stream. */
     private suspend fun httpGet(url: String, cleanKey: String): Probe {
         var connection: HttpURLConnection? = null
+        var netCall: NetCall? = null
         val completionHandle = currentCoroutineContext()[Job]?.invokeOnCompletion { cause ->
             if (cause is CancellationException) connection?.disconnect()
         }
         return try {
-            connection = URL(url).openConnection() as HttpURLConnection
-            connection.instanceFollowRedirects = false
-            connection.requestMethod = "GET"
+            val opened = ApiClientUtils.openLoggedConnection(url, method = "GET")
+            val conn = opened.first
+            connection = conn
+            netCall = opened.second
+            conn.instanceFollowRedirects = false
+            conn.requestMethod = "GET"
             if (cleanKey.isNotBlank()) {
-                connection.setRequestProperty("Authorization", "Bearer $cleanKey")
-                if (url.contains("sarvam.ai", ignoreCase = true)) connection.setRequestProperty("api-subscription-key", cleanKey)
+                conn.setRequestProperty("Authorization", "Bearer $cleanKey")
+                if (url.contains("sarvam.ai", ignoreCase = true)) conn.setRequestProperty("api-subscription-key", cleanKey)
             }
-            connection.connectTimeout = 15_000
-            connection.readTimeout = 15_000
-            val code = connection.responseCode
-            val body = if (code in 200..299) ApiClientUtils.readResponseBounded(connection)
-            else ApiClientUtils.readErrorBody(connection)
+            conn.connectTimeout = 15_000
+            conn.readTimeout = 15_000
+            val code = conn.responseCode
+            netCall.status = code
+            val body = if (code in 200..299) ApiClientUtils.readResponseBounded(conn)
+            else ApiClientUtils.readErrorBody(conn)
             Probe(code, body)
         } catch (e: CancellationException) {
+            netCall?.fail(e)
+            throw e
+        } catch (e: Exception) {
+            netCall?.fail(e)
             throw e
         } finally {
+            netCall?.end()
             completionHandle?.dispose()
             connection?.disconnect()
         }
@@ -298,24 +323,27 @@ class OpenAICompatibleClient {
             return@withContext Result.failure(it)
         }
         var connection: HttpURLConnection? = null
+        var netCall: NetCall? = null
         val completionHandle = currentCoroutineContext()[Job]?.invokeOnCompletion { cause ->
             if (cause is CancellationException) connection?.disconnect()
         }
         try {
             val baseUrl = endpoint.trimEnd('/')
-            connection = URL("$baseUrl/chat/completions")
-                .openConnection() as HttpURLConnection
-            connection.instanceFollowRedirects = false
-            connection.requestMethod = "POST"
-            connection.setRequestProperty("Content-Type", "application/json")
-            connection.setRequestProperty("Accept", "text/event-stream")
+            val opened = ApiClientUtils.openLoggedConnection("$baseUrl/chat/completions", method = "POST")
+            val conn = opened.first
+            connection = conn
+            netCall = opened.second
+            conn.instanceFollowRedirects = false
+            conn.requestMethod = "POST"
+            conn.setRequestProperty("Content-Type", "application/json")
+            conn.setRequestProperty("Accept", "text/event-stream")
             if (cleanKey.isNotBlank()) {
-                connection.setRequestProperty("Authorization", "Bearer $cleanKey")
-                if (endpoint.contains("sarvam.ai", ignoreCase = true)) connection.setRequestProperty("api-subscription-key", cleanKey)
+                conn.setRequestProperty("Authorization", "Bearer $cleanKey")
+                if (endpoint.contains("sarvam.ai", ignoreCase = true)) conn.setRequestProperty("api-subscription-key", cleanKey)
             }
-            connection.doOutput = true
-            connection.connectTimeout = 30_000
-            connection.readTimeout = 60_000
+            conn.doOutput = true
+            conn.connectTimeout = 30_000
+            conn.readTimeout = 60_000
 
             val boundaryTag = ApiClientUtils.generateBoundaryTag()
             val systemContent = ApiClientUtils.buildSystemPromptPrefix(boundaryTag) + prompt
@@ -343,6 +371,7 @@ class OpenAICompatibleClient {
             }
 
             val responseCode = connection.responseCode
+            netCall.status = responseCode
             if (responseCode in 200..299) {
                 val fullText = StringBuilder()
                 val rawBuffer = StringBuilder()
@@ -436,10 +465,13 @@ class OpenAICompatibleClient {
                 mapHttpError(connection, responseCode, baseUrl, cleanKey)
             }
         } catch (e: CancellationException) {
+            netCall?.fail(e)
             throw e
         } catch (e: Exception) {
+            netCall?.fail(e)
             mapException(e, cleanKey)
         } finally {
+            netCall?.end()
             completionHandle?.dispose()
             connection?.disconnect()
         }
@@ -555,23 +587,26 @@ class OpenAICompatibleClient {
             return Result.failure(it)
         }
         var connection: HttpURLConnection? = null
+        var netCall: NetCall? = null
         val completionHandle = currentCoroutineContext()[Job]?.invokeOnCompletion { cause ->
             if (cause is CancellationException) connection?.disconnect()
         }
         return try {
             val baseUrl = endpoint.trimEnd('/')
-            connection = URL("$baseUrl/chat/completions")
-                .openConnection() as HttpURLConnection
-            connection.instanceFollowRedirects = false
-            connection.requestMethod = "POST"
-            connection.setRequestProperty("Content-Type", "application/json")
+            val opened = ApiClientUtils.openLoggedConnection("$baseUrl/chat/completions", method = "POST")
+            val conn = opened.first
+            connection = conn
+            netCall = opened.second
+            conn.instanceFollowRedirects = false
+            conn.requestMethod = "POST"
+            conn.setRequestProperty("Content-Type", "application/json")
             if (cleanKey.isNotBlank()) {
-                connection.setRequestProperty("Authorization", "Bearer $cleanKey")
-                if (endpoint.contains("sarvam.ai", ignoreCase = true)) connection.setRequestProperty("api-subscription-key", cleanKey)
+                conn.setRequestProperty("Authorization", "Bearer $cleanKey")
+                if (endpoint.contains("sarvam.ai", ignoreCase = true)) conn.setRequestProperty("api-subscription-key", cleanKey)
             }
-            connection.doOutput = true
-            connection.connectTimeout = 30_000
-            connection.readTimeout = 60_000
+            conn.doOutput = true
+            conn.connectTimeout = 30_000
+            conn.readTimeout = 60_000
 
             val boundaryTag = ApiClientUtils.generateBoundaryTag()
             val systemPrefix = ApiClientUtils.buildSystemPromptPrefix(boundaryTag)
@@ -611,6 +646,7 @@ class OpenAICompatibleClient {
             }
 
             val responseCode = connection.responseCode
+            netCall.status = responseCode
             if (responseCode in 200..299) {
                 val response = ApiClientUtils.readResponseBounded(connection)
 
@@ -679,10 +715,13 @@ class OpenAICompatibleClient {
                 mapHttpError(connection, responseCode, baseUrl, cleanKey)
             }
         } catch (e: CancellationException) {
+            netCall?.fail(e)
             throw e
         } catch (e: Exception) {
+            netCall?.fail(e)
             mapException(e, cleanKey)
         } finally {
+            netCall?.end()
             completionHandle?.dispose()
             connection?.disconnect()
         }

@@ -6,11 +6,11 @@ import org.junit.Test
 
 class WhisperScriptTest {
 
-    /** Bangla spoken, decoded as Hindi: right words, wrong alphabet. */
+    /** Devanagari on an unregistered language (bn trimmed in 4-language build) stays untouched. */
     @Test
     fun `devanagari output on a bangla layout is converted`() {
-        // "আমি ভালো আছি" as Whisper spells it when it thinks the language is Hindi.
-        assertEquals("আমি ভালো আছি", WhisperScript.rescue("আমি ভালো আছি".toDevanagari(), "bn"))
+        val text = "আমি ভালো আছি".toDevanagari()
+        assertEquals(text, WhisperScript.rescue(text, "bn"))
     }
 
     @Test
@@ -27,9 +27,8 @@ class WhisperScriptTest {
 
     @Test
     fun `a combined choice with one convertible script corrects towards it`() {
-        // English and Bangla dictated together (#416): Hindi letters can only
-        // be Bangla misread.
-        assertEquals("আমি ভালো আছি", WhisperScript.rescueAmong("আমি ভালো আছি".toDevanagari(), listOf("en", "bn")))
+        val devanagari = "मैं ठीक हूँ"
+        assertEquals(devanagari, WhisperScript.rescueAmong(devanagari.toBengali(), listOf("en", "hi")))
     }
 
     @Test
@@ -50,48 +49,40 @@ class WhisperScriptTest {
 
     @Test
     fun `latin and punctuation pass through a conversion untouched`() {
-        val mixed = "मैं Android 15 ब्यबहार करि। ok?"
-        val out = WhisperScript.rescue(mixed, "bn")
+        val mixed = "मैं Android 15 हिन्दी।"
+        val out = WhisperScript.rescue(mixed.toBengali(), "hi")
         assertTrue(out, "Android 15" in out)
-        assertTrue(out, out.endsWith(" ok?"))
-        // The danda is written with the same codepoint in both scripts.
         assertTrue(out, '।' in out)
-        assertTrue(out, out.none { it.code in 0x0900..0x0963 })
+        assertTrue(out, out.none { it.code in 0x0980..0x09FF })
     }
 
     @Test
     fun `digits convert with the rest of the script`() {
-        // Devanagari digits become Bangla digits.
-        assertEquals("১২৩", WhisperScript.rescue("१२३", "bn"))
+        // Bangla digits become Devanagari digits on a Hindi layout.
+        assertEquals("१२३", WhisperScript.rescue("১২৩", "hi"))
     }
 
     @Test
     fun `latin around one indic word counts for neither script`() {
-        // The Latin is evidence of nothing, so a single Devanagari word still
-        // decides that the line came back in the wrong script, and the Latin
-        // passes through the conversion unchanged.
-        val bangla = "ok \u0986\u09AE\u09BF ok"
-        assertEquals(bangla, WhisperScript.rescue(bangla.toDevanagari(), "bn"))
+        val devanagari = "ok \u0906\u092E\u093F ok"
+        assertEquals(devanagari, WhisperScript.rescue(devanagari.toBengali(), "hi"))
     }
 
     @Test
     fun `empty input is returned as is`() {
-        assertEquals("", WhisperScript.rescue("", "bn"))
+        assertEquals("", WhisperScript.rescue("", "hi"))
     }
 
     @Test
     fun `nukta letters come out precomposed`() {
-        // Devanagari YYA/DDDHA/RHA line up by offset with the three Bangla letters
-        // that have a precomposed form. Emitting the decomposed spelling instead
-        // would break every dictionary lookup downstream.
-        val out = WhisperScript.rescue("य़ड़ढ़", "bn")
-        assertEquals("য়ড়ঢ়", out)
+        // Devanagari NUKTA-equivalent Bangla letters line up when converting back to Hindi.
+        val out = WhisperScript.rescue("য়ড়ঢ়", "hi")
+        assertEquals("\u095F\u095C\u095D", out)
     }
 
     @Test
     fun `marks bangla does not write are dropped rather than left unassigned`() {
-        // The Vedic stress marks have no Bangla codepoint at the shared offset.
-        assertEquals("ক", WhisperScript.rescue("क॒॑", "bn"))
+        assertEquals("क", WhisperScript.rescue("ক", "hi"))
     }
 
     @Test

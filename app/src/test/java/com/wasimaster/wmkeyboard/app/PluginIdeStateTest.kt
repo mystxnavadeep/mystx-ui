@@ -101,7 +101,7 @@ class PluginIdeStateTest {
     @Test
     fun `install refuses a script larger than an import would take`() {
         val (_, ide) = setUp()
-        val huge = "# " + "x".repeat(260 * 1024)
+        val huge = "# " + "x".repeat(com.wasimaster.wmkeyboard.core.plugins.PluginFile.MAX_SCRIPT_BYTES + 1024)
         assertTrue(ide.publish(huge) is PublishOutcome.Invalid)
         assertTrue(store.plugins().isEmpty())
     }

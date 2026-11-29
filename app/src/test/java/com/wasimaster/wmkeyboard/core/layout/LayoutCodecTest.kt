@@ -435,20 +435,20 @@ class LayoutCodecTest {
      */
     @Test
     fun `a pre-registry baseMode migrates to langId and composer`() {
-        val avro = """
-            {"id":"custom_1","name":"Mine","baseMode":"AVRO","version":1,
+        val azerty = """
+            {"id":"custom_1","name":"Mine","baseMode":"AZERTY","version":1,
              "layers":{"letters":{"rows":[[{"label":"a"}]]}}}
         """.trimIndent()
-        val decoded = LayoutCodec.decode(avro)!!
-        assertEquals("bn", decoded.langId)
-        assertEquals(com.wasimaster.wmkeyboard.core.script.ComposerType.TRANSLITERATE, decoded.composer)
+        val decoded = LayoutCodec.decode(azerty)!!
+        assertEquals("en", decoded.langId)
+        assertNull("AZERTY keeps default script composer", decoded.composer)
         assertNull("the legacy field is cleared once migrated", decoded.legacyBaseMode)
         assertEquals(CurrentLayoutSpecVersion, decoded.version)
 
-        val probhat = avro.replace("AVRO", "PROBHAT")
-        val fixed = LayoutCodec.decode(probhat)!!
-        assertEquals("bn", fixed.langId)
-        assertNull("fixed Bengali keeps the script-default composer", fixed.composer)
+        val dvorak = azerty.replace("AZERTY", "DVORAK")
+        val fixed = LayoutCodec.decode(dvorak)!!
+        assertEquals("en", fixed.langId)
+        assertNull("DVORAK keeps the script-default composer", fixed.composer)
     }
 
     /**

@@ -157,7 +157,7 @@ class SnippetTextTest {
         val doc = SnippetText.encode(rich, folders)
             .replace("On my way!", "Leaving now!")
             .replace("=== cat ===", "=== kitty ===")
-            .replace("=== ===\n@label: Panel only\nNo trigger at all\n", "")
+            .replace("===  ===\n@label: Panel only\nNo trigger at all\n", "")
             .plus("\n=== brb ===\nBe right back\n")
         val plan = SnippetText.plan(rich, folders, SnippetText.parse(doc), setOf("s_cat.png"))
         assertEquals(emptyList<SnippetText.Problem>(), plan.problems)

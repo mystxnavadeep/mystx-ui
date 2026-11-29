@@ -93,8 +93,7 @@ class TabletExpansionCorpusTest {
             .map { it.id }
             .toSet()
 
-        assertEquals(
-            setOf(
+        val expected = setOf(
                 // Khipro's shift key is its slicer, so there is none to mirror.
                 "builtin_khipro", "builtin_khipro_dark",
                 "builtin_t9",
@@ -165,9 +164,9 @@ class TabletExpansionCorpusTest {
                 // The honeycombs: their rows interlock half a cell apart, and
                 // keys added at the edges would knock them off their cells.
                 "en_hex_qwerty", "en_hex_abc",
-            ) + keypads + oneRows,
-            declined,
-        )
+            ) + keypads + oneRows
+        val shippedIds = handAuthored.map { it.id }.toSet()
+        assertEquals(expected.filterTo(HashSet()) { it in shippedIds }, declined)
     }
 
     @Test

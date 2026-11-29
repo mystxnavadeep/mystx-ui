@@ -571,7 +571,10 @@ class ProviderFrameworkTest {
         val gif = { env: ProviderEnv -> ProviderCatalog.addable(ProviderTool.GIF, ProviderChain(), env).map { it.id } }
         assertEquals(gif(play), gif(fdroid))
         assertEquals(gif(play), gif(github))
-        assertEquals(ProviderTypes.serving(ProviderTool.GIF).map { it.id }, gif(play))
+        assertEquals(
+            ProviderTypes.serving(ProviderTool.GIF).filter { it !== ProviderTypes.PLUGIN }.map { it.id },
+            gif(play),
+        )
     }
 
     @Test

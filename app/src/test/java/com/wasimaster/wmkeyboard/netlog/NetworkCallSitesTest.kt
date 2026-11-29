@@ -125,6 +125,9 @@ class NetworkCallSitesTest {
             // and the one in a private space or work profile on the same phone
             // (#1017). Nothing it sends leaves the device.
             "sink/ProfileLink.kt" to "loopback between profiles only",
+            // Bytecode transform hook for ML Kit: blocks Firebase telemetry hosts
+            // and delegates allowed model downloads directly to ML Kit's own stack.
+            "mlkit/MlKitTelemetry.kt" to "bytecode hook that blocks ML Kit telemetry",
         ).mapKeys { (key, _) ->
             // Written short above; matched against the full source path.
             key.replace("core/kdeconnect/", "core/kdeconnect/src/main/java/com/wasimaster/wmkeyboard/core/kdeconnect/")

@@ -8,25 +8,30 @@ import org.junit.Test
 
 class PluginThumbnailTest {
 
-    private fun plugin(permissions: List<String> = emptyList()) = InstalledPlugin(
+    private fun plugin(
+        permissions: List<String> = emptyList(),
+        apiVersion: Int = PluginManifestCodec.PACKAGE_API,
+    ) = InstalledPlugin(
         id = "com.example.thumbnail",
         name = "Thumbnail",
         version = "1",
+        apiVersion = apiVersion,
+        language = PluginManifestCodec.LANGUAGE_PYTHON,
         permissions = permissions,
     )
 
     @Test
     fun `every demo draws a panel with nothing repaired`() {
-        val demos = mapOf(
-            "text-tools" to emptyList<String>(),
-            "cipher-tool" to emptyList<String>(),
-            "todo-list" to listOf("storage", "reminders"),
-            "ui-kitchen-sink" to emptyList<String>(),
-            "math-mode" to listOf("storage"),
-            "text-actions" to listOf("storage", "selection"),
+        val demos = listOf(
+            Triple("text-tools", emptyList<String>(), PluginManifestCodec.PACKAGE_API),
+            Triple("cipher-tool", emptyList<String>(), 1),
+            Triple("todo-list", listOf("storage", "reminders"), PluginManifestCodec.PACKAGE_API),
+            Triple("ui-kitchen-sink", emptyList<String>(), PluginManifestCodec.PACKAGE_API),
+            Triple("math-mode", listOf("storage"), 1),
+            Triple("text-actions", listOf("storage", "selection"), PluginManifestCodec.PACKAGE_API),
         )
-        for ((name, permissions) in demos) {
-            val drawn = PluginThumbnail.render(plugin(permissions), DemoSession.resource("plugins/$name.py"))
+        for ((name, permissions, apiVersion) in demos) {
+            val drawn = PluginThumbnail.render(plugin(permissions, apiVersion), DemoSession.resource("plugins/$name.py"))
             assertNotNull(name, drawn)
             val ui = drawn!!
             assertTrue(name, ui.root.isNotEmpty())

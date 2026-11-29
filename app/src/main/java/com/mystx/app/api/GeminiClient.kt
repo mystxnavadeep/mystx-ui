@@ -1,6 +1,7 @@
 package com.mystx.app.api
 
 import android.util.Base64
+import com.wasimaster.wmkeyboard.core.netlog.NetCall
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -14,7 +15,6 @@ import java.io.InputStreamReader
 import java.net.ConnectException
 import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
-import java.net.URL
 import java.net.UnknownHostException
 
 typealias ApiResult = GenerateResult
@@ -38,27 +38,34 @@ class GeminiClient {
 
     suspend fun validateKey(apiKey: String): Result<String> = withContext(Dispatchers.IO) {
         var connection: HttpURLConnection? = null
+        var netCall: NetCall? = null
         val completionHandle = currentCoroutineContext()[Job]?.invokeOnCompletion { cause ->
             if (cause is CancellationException) connection?.disconnect()
         }
         try {
-            connection = URL("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1")
-                .openConnection() as HttpURLConnection
-            connection.instanceFollowRedirects = false
-            connection.requestMethod = "GET"
-            connection.setRequestProperty("x-goog-api-key", apiKey)
-            connection.connectTimeout = 15_000
-            connection.readTimeout = 15_000
+            val opened = ApiClientUtils.openLoggedConnection(
+                "https://generativelanguage.googleapis.com/v1beta/models?pageSize=1",
+                method = "GET",
+            )
+            val conn = opened.first
+            connection = conn
+            netCall = opened.second
+            conn.instanceFollowRedirects = false
+            conn.requestMethod = "GET"
+            conn.setRequestProperty("x-goog-api-key", apiKey)
+            conn.connectTimeout = 15_000
+            conn.readTimeout = 15_000
 
-            val responseCode = connection.responseCode
+            val responseCode = conn.responseCode
+            netCall.status = responseCode
             if (responseCode in 200..299) {
-                connection.inputStream?.use { stream ->
+                conn.inputStream?.use { stream ->
                     val buf = ByteArray(1024)
                     while (stream.read(buf) != -1) { /* drain */ }
                 }
                 Result.success("Valid")
             } else {
-                val errorBody = ApiClientUtils.readErrorBody(connection)
+                val errorBody = ApiClientUtils.readErrorBody(conn)
                 val apiMessage = ApiClientUtils.redactSecrets(
                     ApiClientUtils.extractApiErrorMessage(errorBody),
                     apiKey
@@ -77,11 +84,14 @@ class GeminiClient {
                 }
             }
         } catch (e: CancellationException) {
+            netCall?.fail(e)
             throw e
         } catch (e: Exception) {
+            netCall?.fail(e)
             val safeMsg = ApiClientUtils.redactSecrets(e.message ?: "Unexpected error", apiKey)
             Result.failure(Exception(safeMsg))
         } finally {
+            netCall?.end()
             completionHandle?.dispose()
             connection?.disconnect()
         }
@@ -124,20 +134,26 @@ class GeminiClient {
         }
 
         var connection: HttpURLConnection? = null
+        var netCall: NetCall? = null
         val completionHandle = currentCoroutineContext()[Job]?.invokeOnCompletion {
             if (it is CancellationException) connection?.disconnect()
         }
         try {
-            connection = URL("https://generativelanguage.googleapis.com/v1beta/models/$safeModel:streamGenerateContent?alt=sse")
-                .openConnection() as HttpURLConnection
-            connection.instanceFollowRedirects = false
-            connection.requestMethod = "POST"
-            connection.setRequestProperty("Content-Type", "application/json")
-            connection.setRequestProperty("Accept", "text/event-stream")
-            connection.setRequestProperty("x-goog-api-key", apiKey)
-            connection.doOutput = true
-            connection.connectTimeout = 30_000
-            connection.readTimeout = 60_000
+            val opened = ApiClientUtils.openLoggedConnection(
+                "https://generativelanguage.googleapis.com/v1beta/models/$safeModel:streamGenerateContent?alt=sse",
+                method = "POST",
+            )
+            val conn = opened.first
+            connection = conn
+            netCall = opened.second
+            conn.instanceFollowRedirects = false
+            conn.requestMethod = "POST"
+            conn.setRequestProperty("Content-Type", "application/json")
+            conn.setRequestProperty("Accept", "text/event-stream")
+            conn.setRequestProperty("x-goog-api-key", apiKey)
+            conn.doOutput = true
+            conn.connectTimeout = 30_000
+            conn.readTimeout = 60_000
 
             val boundaryTag = ApiClientUtils.generateBoundaryTag()
             val jsonBody = JSONObject().apply {
@@ -164,17 +180,18 @@ class GeminiClient {
                 })
             }
 
-            connection.outputStream.use { os ->
+            conn.outputStream.use { os ->
                 os.write(jsonBody.toString().toByteArray(Charsets.UTF_8))
             }
 
-            val responseCode = connection.responseCode
+            val responseCode = conn.responseCode
+            netCall.status = responseCode
             if (responseCode in 200..299) {
                 val fullText = StringBuilder()
                 var truncated = false
                 var totalBytes = 0
 
-                connection.inputStream.use { stream ->
+                conn.inputStream.use { stream ->
                     BufferedReader(InputStreamReader(stream, Charsets.UTF_8)).use { reader ->
                         var line: String?
                         while (reader.readLine().also { line = it } != null) {
@@ -242,10 +259,13 @@ class GeminiClient {
                 mapHttpError(connection, responseCode, apiKey)
             }
         } catch (e: CancellationException) {
+            netCall?.fail(e)
             throw e
         } catch (e: Exception) {
+            netCall?.fail(e)
             mapException(e, apiKey)
         } finally {
+            netCall?.end()
             completionHandle?.dispose()
             connection?.disconnect()
         }
@@ -266,19 +286,25 @@ class GeminiClient {
         }
 
         var connection: HttpURLConnection? = null
+        var netCall: NetCall? = null
         val completionHandle = currentCoroutineContext()[Job]?.invokeOnCompletion {
             if (it is CancellationException) connection?.disconnect()
         }
         try {
-            connection = URL("https://generativelanguage.googleapis.com/v1beta/models/$safeModel:generateContent")
-                .openConnection() as HttpURLConnection
-            connection.instanceFollowRedirects = false
-            connection.requestMethod = "POST"
-            connection.setRequestProperty("Content-Type", "application/json")
-            connection.setRequestProperty("x-goog-api-key", apiKey)
-            connection.doOutput = true
-            connection.connectTimeout = 30_000
-            connection.readTimeout = 60_000
+            val opened = ApiClientUtils.openLoggedConnection(
+                "https://generativelanguage.googleapis.com/v1beta/models/$safeModel:generateContent",
+                method = "POST",
+            )
+            val conn = opened.first
+            connection = conn
+            netCall = opened.second
+            conn.instanceFollowRedirects = false
+            conn.requestMethod = "POST"
+            conn.setRequestProperty("Content-Type", "application/json")
+            conn.setRequestProperty("x-goog-api-key", apiKey)
+            conn.doOutput = true
+            conn.connectTimeout = 30_000
+            conn.readTimeout = 60_000
 
             val encodedImage = Base64.encodeToString(imageBytes, Base64.NO_WRAP)
             val jsonBody = JSONObject().apply {
@@ -304,13 +330,14 @@ class GeminiClient {
                 })
             }
 
-            connection.outputStream.use { os ->
+            conn.outputStream.use { os ->
                 os.write(jsonBody.toString().toByteArray(Charsets.UTF_8))
             }
 
-            val responseCode = connection.responseCode
+            val responseCode = conn.responseCode
+            netCall.status = responseCode
             if (responseCode in 200..299) {
-                val response = ApiClientUtils.readResponseBounded(connection)
+                val response = ApiClientUtils.readResponseBounded(conn)
                 val jsonResponse = JSONObject(response)
                 val candidates = jsonResponse.optJSONArray("candidates")
                 if (candidates != null && candidates.length() > 0) {
@@ -353,10 +380,13 @@ class GeminiClient {
                 mapHttpError(connection, responseCode, apiKey)
             }
         } catch (e: CancellationException) {
+            netCall?.fail(e)
             throw e
         } catch (e: Exception) {
+            netCall?.fail(e)
             mapException(e, apiKey)
         } finally {
+            netCall?.end()
             completionHandle?.dispose()
             connection?.disconnect()
         }
@@ -478,19 +508,25 @@ class GeminiClient {
         }
 
         var connection: HttpURLConnection? = null
+        var netCall: NetCall? = null
         val completionHandle = currentCoroutineContext()[Job]?.invokeOnCompletion { cause ->
             if (cause is CancellationException) connection?.disconnect()
         }
         return try {
-            connection = URL("https://generativelanguage.googleapis.com/v1beta/models/$safeModel:generateContent")
-                .openConnection() as HttpURLConnection
-            connection.instanceFollowRedirects = false
-            connection.requestMethod = "POST"
-            connection.setRequestProperty("Content-Type", "application/json")
-            connection.setRequestProperty("x-goog-api-key", apiKey)
-            connection.doOutput = true
-            connection.connectTimeout = 30_000
-            connection.readTimeout = 60_000
+            val opened = ApiClientUtils.openLoggedConnection(
+                "https://generativelanguage.googleapis.com/v1beta/models/$safeModel:generateContent",
+                method = "POST",
+            )
+            val conn = opened.first
+            connection = conn
+            netCall = opened.second
+            conn.instanceFollowRedirects = false
+            conn.requestMethod = "POST"
+            conn.setRequestProperty("Content-Type", "application/json")
+            conn.setRequestProperty("x-goog-api-key", apiKey)
+            conn.doOutput = true
+            conn.connectTimeout = 30_000
+            conn.readTimeout = 60_000
 
             val boundaryTag = ApiClientUtils.generateBoundaryTag()
             val jsonBody = JSONObject().apply {
@@ -540,6 +576,7 @@ class GeminiClient {
             }
 
             val responseCode = connection.responseCode
+            netCall.status = responseCode
             if (responseCode in 200..299) {
                 val response = ApiClientUtils.readResponseBounded(connection)
 
@@ -626,10 +663,13 @@ class GeminiClient {
                 mapHttpError(connection, responseCode, apiKey)
             }
         } catch (e: CancellationException) {
+            netCall?.fail(e)
             throw e
         } catch (e: Exception) {
+            netCall?.fail(e)
             mapException(e, apiKey)
         } finally {
+            netCall?.end()
             completionHandle?.dispose()
             connection?.disconnect()
         }
